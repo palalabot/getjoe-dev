@@ -7,15 +7,16 @@ const JSON_LD = [
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Joe Palala",
+    alternateName: "Jose Palala",
     jobTitle: "Senior Full-Stack Engineer",
-    url: "https://getjoe.dev",
+    url: "https://www.getjoe.dev",
     sameAs: [...resume.links.map((l) => l.url), "https://x.com/joepalaladev"],
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Joe Palala",
-    url: "https://getjoe.dev",
+    url: "https://www.getjoe.dev",
   },
 ];
 
@@ -75,8 +76,8 @@ export default function Home() {
         </h1>
 
         <p className="text-lg leading-relaxed text-muted">
-          Hi, I&apos;m Joe, a senior full-stack engineer from Metro Manila,
-          Philippines. I work{" "}
+          Hi, I&apos;m Joe &mdash; Jose Palala &mdash; a senior full-stack
+          engineer from Metro Manila, Philippines. I work{" "}
           <strong className="font-semibold text-foreground">
             across the stack
           </strong>

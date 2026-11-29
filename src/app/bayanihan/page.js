@@ -11,10 +11,14 @@ const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "Bayanihan Scrum: Collaboration-First Workflow",
-  author: { "@type": "Person", name: "Joe Palala", url: "https://getjoe.dev" },
+  author: {
+    "@type": "Person",
+    name: "Joe Palala",
+    url: "https://www.getjoe.dev",
+  },
   datePublished: "2026-11-14",
   dateModified: "2026-11-15", // update when content changes
-  mainEntityOfPage: "https://getjoe.dev/bayanihan",
+  mainEntityOfPage: "https://www.getjoe.dev/bayanihan",
 };
 
 const REPO = "https://github.com/palalabot/bayanihan-scrum";

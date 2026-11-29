@@ -11,6 +11,6 @@ export default function sitemap() {
     "/blog",
     ...POSTS.map((p) => `/blog/${p.slug}`),
   ].map((p) => ({
-    url: `https://getjoe.dev${p}`,
+    url: `https://www.getjoe.dev${p}`,
   }));
 }

@@ -11,10 +11,14 @@ const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "AI-assisted SDLC",
-  author: { "@type": "Person", name: "Joe Palala", url: "https://getjoe.dev" },
+  author: {
+    "@type": "Person",
+    name: "Joe Palala",
+    url: "https://www.getjoe.dev",
+  },
   datePublished: "2026-11-16",
   dateModified: "2026-11-16", // update when content changes
-  mainEntityOfPage: "https://getjoe.dev/ai-assisted-sdlc",
+  mainEntityOfPage: "https://www.getjoe.dev/ai-assisted-sdlc",
 };
 
 const POINTS = [
