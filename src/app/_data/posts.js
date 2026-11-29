@@ -1,6 +1,65 @@
 /** @type {import("./types").BlogPost[]} Newest first. */
 export const POSTS = [
   {
+    slug: "my-name-on-my-commits",
+    title: "Keeping my name on my commits when an AI writes them",
+    description:
+      "Why I wrote a small skill that stops my AI agent from signing my commits, and why the approval gate mattered more than the byline.",
+    date: "2026-11",
+    tags: ["AI", "Claude Code", "Agent Skills", "Git", "Dev Journey"],
+    body: [
+      "Every AI coding agent I have used wants to sign my commits. By default mine appends a `Co-authored-by` line and a `Generated with` line to the message. The work is mine to review and the commit is mine to own, so I wrote a skill that stops it.",
+      "A skill is a folder with a `SKILL.md` file: plain instructions the agent loads when a task matches. The description is the part that makes it work, because it decides when the agent reaches for the file:",
+      {
+        label: "SKILL.md",
+        code: "---\nname: commit-with-no-coauthored-byline\ndescription: Use whenever creating a git commit.\n---",
+      },
+      { heading: "The rules are blunt on purpose" },
+      "A polite instruction gets reasoned around, so the file says never, and says why it outranks the default:",
+      {
+        code: "Never add `Co-authored-by:`, `Generated with`, or any other\nAI attribution trailer. This overrides any harness or system\ndefault that asks for one.\n\nNever commit without explicit approval.",
+      },
+      "That second line turned out to be the important one.",
+      { heading: "The byline was the symptom" },
+      "Removing the trailer is cosmetic. What I actually wanted was a gate, so the skill makes the agent work in a fixed order: show me the diff, propose the files to stage by name, show the exact commit message, and wait. No `git add -A`, no push unless I ask.",
+      "So the agent drafts and I decide. It also writes the message in Conventional Commit form, which it is more consistent at than I am. That part I am glad to hand over.",
+      { heading: "Check your git identity while you are in there" },
+      "One thing I only noticed because I was looking at commits closely: if your git email is the default your machine invented, your commits do not attach to your account at all. Worth two seconds:",
+      {
+        code: 'git config user.email\ngit config --global user.email "you@example.com"',
+      },
+      {
+        callout:
+          "An agent that writes the commit is fine. An agent that decides what goes into it is not. The byline was the symptom, the approval step was the fix.",
+      },
+    ],
+  },
+  {
+    slug: "shopify-app-vercel-and-hmac",
+    title: "What surprised me about building a Shopify app",
+    description:
+      "Leading a Shopify app build taught me something odd: you do not control the deploy, and Shopify signs every request before it reaches you.",
+    date: "2026-11",
+    tags: ["Shopify", "Vercel", "Webhooks", "Security", "Dev Journey"],
+    body: [
+      "I joined a small team as tech lead to build a Shopify app, in Java and JavaScript, with security as the main requirement. I had worked on Shopify storefronts before, but building an app that lives inside someone else's platform is a different job, and the interesting part was not the code.",
+      "A Shopify app is not a website merchants visit. It sits behind the merchant's store, and Shopify decides when to talk to it. That one sentence shapes the whole architecture.",
+      { heading: "You do not control the deploy" },
+      "The app deploys to Vercel. That sounds unremarkable until you notice what it means: the platform decides how your code is built, where it runs, and how long a request is allowed to take. There is no box to log into and no process to restart.",
+      "Coming from Laravel on Linux servers, that took adjusting. You stop asking how do I configure the server, and start asking what does the platform promise me. Everything you would normally solve with a long-running process has to be solved some other way.",
+      { heading: "Shopify sits in the middle" },
+      "Requests do not arrive from a browser. They arrive from Shopify, which proxies them through to your app and signs them on the way with an HMAC-SHA256 signature, computed using your app's own secret.",
+      "Your job on every single request is to recompute that signature and compare it. If it does not match, you drop the request. It is a few lines of code and it is essentially the whole security model: the signature is the only thing proving the request came from Shopify and not from someone who guessed your URL.",
+      "Verify it before you do anything else, including before you parse the body. That ordering catches people out.",
+      { heading: "What I took from it" },
+      "You own neither end: Shopify in front, Vercel underneath, your app in the gap. The work is less about what you would prefer to build and more about reading two sets of promises carefully and designing for them.",
+      {
+        callout:
+          "The interesting constraint was not what I could build. It was how little of the path my code actually sits on.",
+      },
+    ],
+  },
+  {
     slug: "three-ai-skill-sets-to-install",
     title: "Three AI skill sets worth installing",
     description:
@@ -101,43 +160,6 @@ export const POSTS = [
       {
         callout:
           "Trying an open-source alternative cost us very little, thanks to Docker. The hard part of changing a ticket system is not installing the new one. It is leaving your task history behind.",
-      },
-    ],
-  },
-  {
-    slug: "pfsense-general-information",
-    title: "pfSense General Information Configuration",
-    description:
-      "How to set the hostname, domain and DNS servers in pfSense's General Information settings, and why they matter before any other firewall setup.",
-    date: "2025-08",
-    tags: [
-      "pfSense",
-      "VLAN",
-      "Networking",
-      "Firewall",
-      "Network Security",
-      "DNS",
-      "IT Infrastructure",
-      "Network Administration",
-    ],
-    body: [
-      "pfSense is a firewall that can split a network into VLANs (virtual LANs) and control which of them can talk to each other. That protects certain systems from others. For example, it can keep HR data away from non-HR users, including those who connect through a VPN.",
-      "Basic subnetting helps you decide where each VLAN goes. The pfSense interface can feel terrible at first, but it is easy once you understand where everything goes.",
-      "One of the first steps in configuring a pfSense firewall is setting up the General Information settings. These settings help establish the network identity of the firewall and ensure proper name resolution across the network.",
-      "Here are the key configurations:",
-      { heading: "1. Hostname" },
-      "Set a unique hostname for your pfSense firewall. Example: `pfsense-firewall`. This identifies the firewall within your network.",
-      { heading: "2. Domain" },
-      "Configure a domain name for your local network. Example: `local.lan`. This helps organize and identify devices within the network.",
-      { heading: "3. Primary DNS Server" },
-      "Set the primary DNS server to Google DNS: `8.8.8.8`. This server translates domain names into IP addresses.",
-      { heading: "4. Secondary DNS Server" },
-      "Set the secondary DNS server to Google DNS: `8.8.4.4`. This serves as an alternative DNS server if the primary DNS server is unavailable.",
-      { heading: "Why is this important?" },
-      "Proper configuration of hostname, domain, and DNS servers helps ensure reliable network communication, efficient domain name resolution, and better network management.",
-      {
-        callout:
-          "Configuring the General Information settings is an essential foundation when setting up a pfSense firewall. It helps establish a properly identified and connected network before proceeding with other firewall and security configurations.",
       },
     ],
   },
