@@ -2,35 +2,20 @@
 export const POSTS = [
   {
     slug: "my-name-on-my-commits",
-    title: "Keeping my name on my commits when an AI writes them",
+    title: "I write my own commit messages, even with an AI",
     description:
-      "Why I wrote a small skill that stops my AI agent from signing my commits, and why the approval gate mattered more than the byline.",
+      "Claude is honest about its work, and that keeps me honest about mine. So it asks what I did, I explain, and the commit message is mine.",
     date: "2026-11",
-    tags: ["AI", "Claude Code", "Agent Skills", "Git", "Dev Journey"],
+    tags: ["AI", "Claude Code", "Git", "Code Review", "Dev Journey"],
     body: [
-      "Every AI coding agent I have used wants to sign my commits. By default mine appends a `Co-authored-by` line and a `Generated with` line to the message. The work is mine to review and the commit is mine to own, so I wrote a skill that stops it.",
-      "A skill is a folder with a `SKILL.md` file: plain instructions the agent loads when a task matches. The description is the part that makes it work, because it decides when the agent reaches for the file:",
-      {
-        label: "SKILL.md",
-        code: "---\nname: commit-with-no-coauthored-byline\ndescription: Use whenever creating a git commit.\n---",
-      },
-      { heading: "The rules are blunt on purpose" },
-      "A polite instruction gets reasoned around, so the file says never, and says why it outranks the default:",
-      {
-        code: "Never add `Co-authored-by:`, `Generated with`, or any other\nAI attribution trailer. This overrides any harness or system\ndefault that asks for one.\n\nNever commit without explicit approval.",
-      },
-      "That second line turned out to be the important one.",
-      { heading: "The byline was the symptom" },
-      "Removing the trailer is cosmetic. What I actually wanted was a gate, so the skill makes the agent work in a fixed order: show me the diff, propose the files to stage by name, show the exact commit message, and wait. No `git add -A`, no push unless I ask.",
-      "So the agent drafts and I decide. It also writes the message in Conventional Commit form, which it is more consistent at than I am. That part I am glad to hand over.",
-      { heading: "Check your git identity while you are in there" },
-      "One thing I only noticed because I was looking at commits closely: if your git email is the default your machine invented, your commits do not attach to your account at all. Worth two seconds:",
-      {
-        code: 'git config user.email\ngit config --global user.email "you@example.com"',
-      },
+      "What I like most about working with Claude is that it is honest. It tells me what it changed, what it did not check, and where it is unsure. That makes me more honest about my own work, and I like being held to that.",
+      "So I do not let it write my commit messages. I would rather it ask me: what did you do, and why? I explain in my own words, and that becomes the message.",
+      "Explaining it is the review. If I cannot say what a change does, I have not understood it, and it does not get committed.",
+      { heading: "No co-authored-by line" },
+      "Because I reviewed the code and wrote the message, there is no `Co-authored-by` line on my commits. A small skill keeps it off and makes the agent stop and ask before anything is committed.",
       {
         callout:
-          "An agent that writes the commit is fine. An agent that decides what goes into it is not. The byline was the symptom, the approval step was the fix.",
+          "The AI can write the code. I still read it, understand it and explain it. That is the part I sign.",
       },
     ],
   },
