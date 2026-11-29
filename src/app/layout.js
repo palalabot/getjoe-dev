@@ -8,7 +8,7 @@ const DESCRIPTION =
 
 /** @type {import("next").Metadata} */
 export const metadata = {
-  metadataBase: new URL("https://getjoe.dev"),
+  metadataBase: new URL("https://www.getjoe.dev"),
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/" },

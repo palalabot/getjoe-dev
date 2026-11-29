@@ -4,9 +4,21 @@ import resume from "../_data/resume.json";
 export const metadata = {
   title: "Joe Palala | Resume",
   description:
-    "Resume of Joe Palala, a senior full-stack engineer working across front end, back end and servers.",
+    "Resume of Jose (Joe) Palala, a senior full-stack engineer working across front end, back end and servers.",
   // Also covers /resume?download=1.
   alternates: { canonical: "/resume" },
+};
+
+// Both names are searched, so each is the other's alternateName.
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: resume.name,
+  alternateName: "Joe Palala",
+  jobTitle: resume.title,
+  // Same url as the homepage Person, so both nodes are read as one entity.
+  url: "https://www.getjoe.dev",
+  sameAs: resume.links.map((l) => l.url),
 };
 
 /** @param {{ title: string, children: import("react").ReactNode }} props */
@@ -27,6 +39,11 @@ export default function ResumePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD, no user input
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
       <script
         // Nav "Download Resume" links here with ?download=1 to open the print dialog.
         // biome-ignore lint/security/noDangerouslySetInnerHtml: static string, no user input

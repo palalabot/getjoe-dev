@@ -61,10 +61,10 @@ export default async function BlogPostPage({ params }) {
     author: {
       "@type": "Person",
       name: "Joe Palala",
-      url: "https://getjoe.dev",
+      url: "https://www.getjoe.dev",
     },
     datePublished: post.date,
-    mainEntityOfPage: `https://getjoe.dev/blog/${post.slug}`,
+    mainEntityOfPage: `https://www.getjoe.dev/blog/${post.slug}`,
   };
 
   return (
