@@ -541,36 +541,13 @@ export default function BayanihanPage() {
         </p>
       </Section>
 
-      <Section n="7" title="Working with clients and agencies">
-        <p>
-          Many Filipino developers work through outsourcing and BPO agencies.
-          The usual model is staff augmentation: the client borrows a developer
-          for the length of a contract, hands over tickets, and expects code
-          back. That is the waterfall hand-off again, only across two companies.
-          The developer never shares the client&apos;s understanding of the
-          product, so they cannot really collaborate.
-        </p>
-        <p>
-          Bayanihan Scrum works better when each developer acts like a
-          consultant, or what some companies call a forward-deployed engineer.
-          The agency provides the network, the employment contract and the
-          support. The developer runs their own client relationship, joins the
-          client&apos;s team as a real member, and decides and designs together
-          with them. This is <em>malasakit</em> in practice: caring about the
-          client&apos;s product as if it were your own.
-        </p>
-        <p>
-          This needs more flexible contracts than a fixed list of hours and
-          deliverables, and that is harder to sell. It is still the honest way
-          to get what clients actually want from a team, not just extra hands.
-        </p>
-      </Section>
-
-      <Section n="8" title="Limitations">
+      <Section n="7" title="Limitations">
         <p>
           This is a proposal. It has not been tested across teams, and there are
           no metrics yet. Risk tiers and role boundaries will need tuning in
-          practice.
+          practice. Bayanihan Scrum is meant for startups and small teams that
+          can afford to experiment with how they work, not for large consulting
+          and BPO firms with big budgets and fixed delivery models.
         </p>
       </Section>
 

@@ -144,6 +144,31 @@ export default function BayanihanOntologyPage() {
         </p>
       </Section>
 
+      <Section title="Working with clients and agencies">
+        <p>
+          Many Filipino developers work through outsourcing and BPO agencies.
+          The usual model is staff augmentation: the client borrows a developer
+          for the length of a contract, hands over tickets, and expects code
+          back. That is the waterfall hand-off again, only across two companies.
+          The developer never shares the client&apos;s understanding of the
+          product, so they cannot really collaborate.
+        </p>
+        <p>
+          Bayanihan Scrum works better when each developer acts like a
+          consultant, or what some companies call a forward-deployed engineer.
+          The agency provides the network, the employment contract and the
+          support. The developer runs their own client relationship, joins the
+          client&apos;s team as a real member, and decides and designs together
+          with them. This is <em>malasakit</em> in practice: caring about the
+          client&apos;s product as if it were your own.
+        </p>
+        <p>
+          This needs more flexible contracts than a fixed list of hours and
+          deliverables, and that is harder to sell. It is still the honest way
+          to get what clients actually want from a team, not just extra hands.
+        </p>
+      </Section>
+
       <aside className="mt-10 border-l-2 border-line pl-5 text-[15px] leading-relaxed text-muted">
         <strong className="font-semibold text-foreground">Status.</strong> This
         is an idea that extends a working paper. It has not been tested, and
