@@ -475,6 +475,15 @@ export default function BayanihanPage() {
           spec together, pairing, and reviewing what the AI wrote.
         </p>
 
+        <p>
+          Pairing is not always the answer, though. Two people on one problem
+          can be two people not working on a second one. Often it is better for
+          each to take their own task, check in with each other along the way,
+          and then review each other&apos;s work before opening a merge request.
+          Pair on the hard or risky parts, and split up for the rest. What
+          matters is that nobody works alone in the dark.
+        </p>
+
         <figure className="space-y-5 font-sans text-sm">
           {TIME_SPLIT.map(([label, parts]) => (
             <div key={label}>
