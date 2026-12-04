@@ -1,6 +1,34 @@
 /** @type {import("./types").BlogPost[]} Newest first. */
 export const POSTS = [
   {
+    slug: "bayanihan-scrum-code-review-story",
+    title: "A hypothetical team, and a code review that took eleven minutes",
+    description:
+      "A made-up story of a Bayanihan Scrum team that keeps product, design and AI-written code aligned, so review is checking, not guessing.",
+    date: "2026-12",
+    tags: ["Bayanihan Scrum", "AI", "Code Review", "Agile"],
+    body: [
+      "This is a hypothetical story. The team and events are made up. It shows how Bayanihan Scrum should, in theory, allow more human collaboration and less stress, because reviewers only have to review code, not rebuild the intent behind it.",
+      { heading: "The team" },
+      "Six people: Liza, the product owner; Marco, the senior developer; Paolo and Bea, developers; Jun, QA; and Carla, the Scrum Master. They use AI for nearly everything, but people make the decisions, together.",
+      { heading: "Discover: everyone asks" },
+      "Operations asks for drivers to reschedule a failed delivery from the app. Liza shares a draft requirements.md in the daily collaboration session. The AI flags gaps: what if the new slot is full? Paolo, the junior, almost stays quiet, then asks: can a driver reschedule twice? Nobody had thought of it. Liza adds the rule: once, then it goes to dispatch.",
+      { heading: "Design: the senior decides, the team challenges" },
+      "Marco drafts design.md. The AI points out that an existing architecture decision record says every slot change goes through the booking service, never straight to the database. Bea suggests a quicker shortcut, Marco explains why it would let two drivers claim one slot, and the reason is written down. Jun writes the test cases before any code exists.",
+      { heading: "Plan and build" },
+      "Carla splits the work into tasks.md, each task linked to a requirement and a design section. Paolo gives the three files to his AI agent. Its first attempt writes to the slots table directly. Paolo catches it at once, not because he is clever, but because he was in the design session.",
+      { heading: "Review: eleven minutes" },
+      "Bea reviews the 240-line pull request in eleven minutes. She already knows what it should do: the reschedule-once test is there, no direct slot writes, nothing beyond the task. That leaves her free to spot what specs miss, an error message only in English, which she raises as a gift, not a fault.",
+      "The drift between product, architecture and the developer running the AI was caught before any code was written, by people talking to each other. Review became checking, not guessing.",
+      { heading: "Not a new idea" },
+      "Before AI, and before Git, my computer professor reviewed our code submissions by hand. It worked because the professor set the problem and knew exactly what a correct answer should look like. Bayanihan Scrum asks the same of a team: understand how it is built first, and review gets lighter.",
+      {
+        callout:
+          "Collaborate on the what and the why first. Then the code review is the easy part.",
+      },
+    ],
+  },
+  {
     slug: "my-name-on-my-commits",
     title: "I write my own commit messages, even with an AI",
     description:
