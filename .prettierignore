@@ -3,3 +3,4 @@ node_modules
 package-lock.json
 AGENTS.md
 .codex
+pnpm-lock.yaml
