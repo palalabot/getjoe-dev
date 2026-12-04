@@ -9,6 +9,14 @@ const JSON_LD = [
     name: "Joe Palala",
     alternateName: "Jose Palala",
     jobTitle: "Senior Full-Stack Engineer",
+    knowsAbout: [
+      "Agile software development",
+      "Scrum",
+      "Bayanihan Scrum",
+      "Extreme Programming",
+      "Pair programming",
+      "Total Quality Management",
+    ],
     url: "https://www.getjoe.dev",
     sameAs: [...resume.links.map((l) => l.url), "https://x.com/joepalaladev"],
   },
@@ -146,9 +154,10 @@ export default function Home() {
           An Idea I&apos;m Pushing: Bayanihan
         </h2>
         <p className="text-muted">
-          Bayanihan Scrum emphasizes collaboration: a shared understanding of
-          how things work, shared coding through pair programming, and Extreme
-          Programming (XP) practices.
+          Bayanihan Scrum is about working together: a shared understanding of
+          how things work, pair programming and Extreme Programming (XP). To me,
+          Agile is a philosophy, not just a methodology, and it has roots in
+          Total Quality Management (TQM).
         </p>
         <p className="mt-3">
           <a

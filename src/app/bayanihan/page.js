@@ -2,7 +2,7 @@
 export const metadata = {
   title: "Bayanihan Scrum: Collaboration-First Workflow | Joe Palala",
   description:
-    "Bayanihan Scrum is a collaboration-first, human-led, AI-assisted Agile workflow built on Filipino team culture, by Joe Palala.",
+    "Bayanihan Scrum by Joe Palala: Agile as a philosophy rooted in TQM, adapted for Filipino teams with collaboration, pair programming and XP.",
   alternates: { canonical: "/bayanihan" },
   openGraph: { type: "article", url: "/bayanihan" },
 };
@@ -19,6 +19,13 @@ const JSON_LD = {
   datePublished: "2026-11-14",
   dateModified: "2026-12-04", // update when content changes
   mainEntityOfPage: "https://www.getjoe.dev/bayanihan",
+  about: [
+    "Agile software development",
+    "Scrum",
+    "Extreme Programming",
+    "Pair programming",
+    "Total Quality Management",
+  ],
 };
 
 const REPO = "https://github.com/palalabot/bayanihan-scrum";
@@ -34,11 +41,11 @@ const PRINCIPLES = [
   ["Safety is everyone's job", "Not only the Scrum Master's."],
   [
     "Make knowledge portable",
-    "Document everything, so knowledge moves across the organization, not stuck in one head or one AI chat.",
+    "Document everything, so knowledge travels across the organization instead of staying in one person's head or one AI chat.",
   ],
   [
     "Choose technology everyone can follow",
-    "Prefer clear, well-documented technology with large, active communities, the kind that even business people can pick up. When the whole team can follow the code, review is faster and knowledge is shared.",
+    "Pick well-documented tools with big, active communities, simple enough that even business people can follow along. When everyone understands the code, reviews go faster.",
   ],
 ];
 
@@ -47,22 +54,22 @@ const VALUES = [
   [
     "Individuals and interactions over processes and tools",
     "Kapwa",
-    "The shared self: my teammate's work is also mine. People and open conversation come first. Tools support the team, but people drive the work.",
+    "Kapwa means seeing yourself in others, so a teammate's problem is also yours. People and honest conversation come first. Tools help, but people carry the work.",
   ],
   [
     "Working software over comprehensive documentation",
     "Gawa, hindi puro salita",
-    "Deeds, not just words. Show working increments early. Write down decisions and how things work so knowledge is shared, but skip heavy specs that go stale.",
+    "Show it, don't just say it. Get working software in front of people early. Write down decisions and how things work so everyone can learn them, but skip the thick specs nobody reads.",
   ],
   [
     "Customer collaboration over contract negotiation",
     "Malasakit",
-    "Genuine care, as for family. Work with the customer as a partner, not across a table, and care about the outcome, not only the terms.",
+    "Malasakit is caring for something as if it were your own. Treat the customer as a partner, not the other side of a contract, and care whether the product actually helps them.",
   ],
   [
     "Responding to change over following a plan",
     "Diskarte",
-    "Resourcefulness. Adapt together when things change, with a plan the team owns. Not bahala na: leaving it to chance is not agility.",
+    "Diskarte is finding a way when things change. The team adjusts together and owns the new plan. This is not bahala na: leaving it to luck is not agility.",
   ],
 ];
 
@@ -176,6 +183,12 @@ const REFERENCES = [
     "",
     "https://agilemanifesto.org",
   ],
+  [
+    "Takeuchi, H. & Nonaka, I. (1986). The New New Product Development Game.",
+    "Harvard Business Review, 64(1), 137–146.",
+    "https://hbr.org/1986/01/the-new-new-product-development-game",
+  ],
+  ["Deming, W. E. (1986). Out of the Crisis.", "MIT Press.", ""],
 ];
 
 /** @param {{ n: string, title: string, children: import("react").ReactNode }} props */
@@ -254,7 +267,33 @@ export default function BayanihanPage() {
         </p>
       </Section>
 
-      <Section n="2" title="Practices for team culture">
+      <Section n="2" title="Agile is a philosophy, not just a methodology">
+        <p>
+          Agile is often taught as a list of ceremonies you get certified in,
+          but its roots say otherwise. Scrum takes its name from a 1986 paper by
+          Takeuchi and Nonaka on Japanese product teams [12]. That thinking
+          comes from Total Quality Management (TQM): Deming&apos;s continuous
+          improvement [13], quality that everyone owns, and respect for the
+          people doing the work.
+        </p>
+        <p>
+          Seen this way, Agile is a philosophy about how people work together.
+          Bayanihan Scrum keeps that philosophy and fits it to Filipino teams.
+          Like neighbors carrying a house together, the team works side by side:
+          shared understanding, pair programming and Extreme Programming (XP).
+        </p>
+      </Section>
+
+      <Section n="3" title="Practices for team culture">
+        <p>
+          The Agile Manifesto [11] never mentions standups. The daily meeting
+          comes from Scrum and XP. If the team only finds out what a teammate is
+          doing when the standup comes around, something is already wrong. The
+          standup has become a ritual held because &ldquo;Scrum said so,&rdquo;
+          not because it helps. In Bayanihan Scrum, people know what their
+          teammates are doing as it happens, because they pair, ask early and
+          help each other. The meeting is then free for real problems.
+        </p>
         <p>
           Building on <em>Lokalisadong Scrum</em> [1], the daily standup becomes
           a collaboration session: where does someone need help, which
@@ -275,8 +314,8 @@ export default function BayanihanPage() {
         </ul>
         <p>
           The four values of the Agile Manifesto [11] still hold. Bayanihan
-          Scrum restates each one alongside a Filipino value the team already
-          understands.
+          Scrum pairs each one with a Filipino value that most of us grew up
+          with.
         </p>
         <ul className="space-y-3 font-sans">
           {VALUES.map(([value, filipino, text]) => (
@@ -290,7 +329,7 @@ export default function BayanihanPage() {
         </ul>
       </Section>
 
-      <Section n="3" title="AI as an assistive tool">
+      <Section n="4" title="AI as an assistive tool">
         <p>
           A note on terms. In classic machine learning,
           &ldquo;human-in-the-loop&rdquo; means people labeling and correcting
@@ -309,7 +348,7 @@ export default function BayanihanPage() {
         </p>
       </Section>
 
-      <Section n="4" title="Structure">
+      <Section n="5" title="Structure">
         <p>
           Work moves through three plain-text artifacts, following the
           requirements, design and tasks flow of Kiro [5], with roles borrowed
@@ -358,7 +397,7 @@ export default function BayanihanPage() {
         </section>
       </Section>
 
-      <Section n="5" title="The Scrum Master's role">
+      <Section n="6" title="The Scrum Master's role">
         <p>
           AI does not remove the Scrum Master; it sharpens the job. The Scrum
           Master owns story preparation, facilitates the session at each phase
@@ -368,7 +407,7 @@ export default function BayanihanPage() {
         </p>
       </Section>
 
-      <Section n="6" title="Limitations">
+      <Section n="7" title="Limitations">
         <p>
           This is a proposal. It has not been tested across teams, and there are
           no metrics yet. Risk tiers and role boundaries will need tuning in
@@ -391,7 +430,7 @@ export default function BayanihanPage() {
         </dl>
         <p>
           Protected branches and required approvers can also enforce the risk
-          tiers in section 3.
+          tiers in section 4.
         </p>
       </Section>
 
