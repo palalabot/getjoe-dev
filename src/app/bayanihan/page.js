@@ -484,6 +484,16 @@ export default function BayanihanPage() {
           matters is that nobody works alone in the dark.
         </p>
 
+        <p>
+          Pair programming&apos;s main use is test-driven development (TDD).
+          Like two people on a road trip, the driver keeps their hands on the
+          wheel and writes the code, while the navigator watches the road ahead
+          and thinks about what to test next. A developer can do TDD alone, but
+          may miss cases a tester would catch. The ideal pair is a developer and
+          a QA engineer (SDET), writing behavior-driven (BDD) test cases
+          together before the code that makes them pass.
+        </p>
+
         <figure className="space-y-5 font-sans text-sm">
           {TIME_SPLIT.map(([label, parts]) => (
             <div key={label}>
