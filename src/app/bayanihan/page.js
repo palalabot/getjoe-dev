@@ -17,7 +17,7 @@ const JSON_LD = {
     url: "https://www.getjoe.dev",
   },
   datePublished: "2026-11-14",
-  dateModified: "2026-11-15", // update when content changes
+  dateModified: "2026-12-04", // update when content changes
   mainEntityOfPage: "https://www.getjoe.dev/bayanihan",
 };
 
@@ -32,6 +32,38 @@ const PRINCIPLES = [
   ["Improve continuously", "Do not wait for the retrospective."],
   ["Everyone teaches", "No single point of failure."],
   ["Safety is everyone's job", "Not only the Scrum Master's."],
+  [
+    "Make knowledge portable",
+    "Document everything, so knowledge moves across the organization, not stuck in one head or one AI chat.",
+  ],
+  [
+    "Choose technology everyone can follow",
+    "Prefer clear, well-documented technology with large, active communities, the kind that even business people can pick up. When the whole team can follow the code, review is faster and knowledge is shared.",
+  ],
+];
+
+// Agile Manifesto values [11], each paired with a Filipino value.
+const VALUES = [
+  [
+    "Individuals and interactions over processes and tools",
+    "Kapwa",
+    "The shared self: my teammate's work is also mine. People and open conversation come first. Tools support the team, but people drive the work.",
+  ],
+  [
+    "Working software over comprehensive documentation",
+    "Gawa, hindi puro salita",
+    "Deeds, not just words. Show working increments early. Write down decisions and how things work so knowledge is shared, but skip heavy specs that go stale.",
+  ],
+  [
+    "Customer collaboration over contract negotiation",
+    "Malasakit",
+    "Genuine care, as for family. Work with the customer as a partner, not across a table, and care about the outcome, not only the terms.",
+  ],
+  [
+    "Responding to change over following a plan",
+    "Diskarte",
+    "Resourcefulness. Adapt together when things change, with a plan the team owns. Not bahala na: leaving it to chance is not agility.",
+  ],
 ];
 
 const PHASES = [
@@ -139,6 +171,11 @@ const REFERENCES = [
     "https://en.wikipedia.org/wiki/Erin_Meyer",
   ],
   ["Kokotajlo, D. et al. AI 2027.", "", "https://ai-2027.com"],
+  [
+    "Beck, K. et al. (2001). Manifesto for Agile Software Development.",
+    "",
+    "https://agilemanifesto.org",
+  ],
 ];
 
 /** @param {{ n: string, title: string, children: import("react").ReactNode }} props */
@@ -232,6 +269,21 @@ export default function BayanihanPage() {
           {PRINCIPLES.map(([title, text]) => (
             <li key={title} className="rounded-md border border-line p-3">
               <p className="text-sm font-semibold">{title}</p>
+              <p className="text-sm text-muted">{text}</p>
+            </li>
+          ))}
+        </ul>
+        <p>
+          The four values of the Agile Manifesto [11] still hold. Bayanihan
+          Scrum restates each one alongside a Filipino value the team already
+          understands.
+        </p>
+        <ul className="space-y-3 font-sans">
+          {VALUES.map(([value, filipino, text]) => (
+            <li key={value} className="rounded-md border border-line p-3">
+              <p className="text-sm font-semibold">
+                {value} · <em>{filipino}</em>
+              </p>
               <p className="text-sm text-muted">{text}</p>
             </li>
           ))}

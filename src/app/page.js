@@ -141,6 +141,25 @@ export default function Home() {
         </ul>
       </section>
 
+      <section className="mb-20 border-l-2 border-accent pl-5">
+        <h2 className="mb-4 text-2xl font-bold text-foreground">
+          An Idea I&apos;m Pushing: Bayanihan
+        </h2>
+        <p className="text-muted">
+          Bayanihan Scrum emphasizes collaboration: a shared understanding of
+          how things work, shared coding through pair programming, and Extreme
+          Programming (XP) practices.
+        </p>
+        <p className="mt-3">
+          <a
+            href="/bayanihan"
+            className="text-accent underline underline-offset-2"
+          >
+            Read about Bayanihan Scrum
+          </a>
+        </p>
+      </section>
+
       <nav aria-labelledby="my-work" className="mb-20">
         <h2 id="my-work" className="mb-4 text-2xl font-bold text-foreground">
           My Work
