@@ -73,6 +73,53 @@ const VALUES = [
   ],
 ];
 
+// Figure 1: one sprint, in order.
+const FLOW = [
+  ["Discover", "Team questions requirements.md"],
+  ["Design", "Senior decides, team challenges design.md"],
+  ["Plan", "Stories in tasks.md, criteria checked"],
+  ["Build", "Pairs work with an AI assistant"],
+  ["Review", "Teammates review; QA challenges"],
+  ["Release", "Behind a feature flag"],
+];
+
+// Figure 2. Classic row: Scrum Guide timeboxes [2] scaled to a two-week
+// (80-hour) sprint. Bayanihan row: an illustrative proposal, not measured.
+/** @type {[string, [string, number][]][]} */
+const TIME_SPLIT = [
+  [
+    "Classic Scrum, two-week sprint",
+    [
+      ["Sprint planning", 5],
+      ["Daily standups", 3],
+      ["Sprint review", 2.5],
+      ["Retrospective", 2],
+      ["Heads-down coding", 87.5],
+    ],
+  ],
+  [
+    "Bayanihan Scrum (proposed)",
+    [
+      ["Shared specs: discover, design, plan", 12],
+      ["Daily collaboration sessions", 6],
+      ["Sprint review and retrospective", 5],
+      ["Teaching and writing things down", 5],
+      ["Reviewing and testing", 22],
+      ["Pairing and building with AI", 50],
+    ],
+  ],
+];
+
+// Shades of the theme accent, one per segment position.
+const SHADES = [
+  "bg-accent",
+  "bg-accent/75",
+  "bg-accent/55",
+  "bg-accent/40",
+  "bg-accent/25",
+  "bg-muted/30",
+];
+
 const PHASES = [
   [
     "Discover",
@@ -395,6 +442,74 @@ export default function BayanihanPage() {
             </tbody>
           </table>
         </section>
+
+        <figure className="font-sans">
+          <ol className="flex flex-wrap items-stretch gap-2 text-sm">
+            {FLOW.map(([step, text], i) => (
+              <li key={step} className="flex items-center gap-2">
+                <div className="w-36 rounded-md border border-line p-2">
+                  <p className="font-semibold">{step}</p>
+                  <p className="text-xs text-muted">{text}</p>
+                </div>
+                {i < FLOW.length - 1 && (
+                  <span aria-hidden="true" className="text-accent">
+                    →
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 rounded-md border border-dashed border-accent p-2 text-center text-sm text-muted">
+            ↻ Daily collaboration sessions run through every step, and the
+            retrospective feeds the next sprint&apos;s Discover.
+          </p>
+          <figcaption className="mt-2 text-sm text-muted">
+            Figure 1. How work flows through one Bayanihan Scrum sprint.
+          </figcaption>
+        </figure>
+
+        <p>
+          Programmers used to need long stretches of heads-down time, zoned in
+          on a problem, just to write the code. AI coding assistants now do much
+          of that typing. The time it frees goes back to the team: shaping the
+          spec together, pairing, and reviewing what the AI wrote.
+        </p>
+
+        <figure className="space-y-5 font-sans text-sm">
+          {TIME_SPLIT.map(([label, parts]) => (
+            <div key={label}>
+              <p className="mb-1 font-semibold">{label}</p>
+              <div
+                className="flex h-5 overflow-hidden rounded-sm border border-line"
+                aria-hidden="true"
+              >
+                {parts.map(([name, pct], i) => (
+                  <div
+                    key={name}
+                    className={SHADES[i]}
+                    style={{ width: `${pct}%` }}
+                  />
+                ))}
+              </div>
+              <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+                {parts.map(([name, pct], i) => (
+                  <li key={name} className="flex items-center gap-2 text-muted">
+                    <span
+                      aria-hidden="true"
+                      className={`inline-block h-3 w-3 rounded-sm border border-line ${SHADES[i]}`}
+                    />
+                    {name}: {pct}%
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <figcaption className="text-muted">
+            Figure 2. Share of a sprint by activity. The classic row scales the
+            Scrum Guide&apos;s maximum timeboxes [2] to a two-week sprint. The
+            Bayanihan row is an illustration of the proposal, not a measurement.
+          </figcaption>
+        </figure>
       </Section>
 
       <Section n="6" title="The Scrum Master's role">
