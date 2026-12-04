@@ -657,6 +657,10 @@ export default function BayanihanPage() {
           ·{" "}
           <a href="/bayanihan-collab-skill" className={link}>
             Try the sample Bayanihan collab skill
+          </a>{" "}
+          ·{" "}
+          <a href="/bayanihan-ontology" className={link}>
+            Bayanihan Scrum and ontology-driven AI
           </a>
         </p>
         <p className="mt-6">

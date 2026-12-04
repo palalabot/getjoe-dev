@@ -9,6 +9,7 @@ export default function sitemap() {
     "/bayanihan",
     "/ai-assisted-sdlc",
     "/bayanihan-collab-skill",
+    "/bayanihan-ontology",
     "/blog",
     ...POSTS.map((p) => `/blog/${p.slug}`),
   ].map((p) => ({
