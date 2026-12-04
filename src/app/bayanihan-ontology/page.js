@@ -4,6 +4,8 @@ export const metadata = {
   description:
     "Joe Palala on why AI systems built on business ontologies need developers close to the ground, and how Bayanihan Scrum keeps the model true to reality.",
   alternates: { canonical: "/bayanihan-ontology" },
+  // Hidden page: reachable by direct link only, kept out of search.
+  robots: { index: false, follow: false },
   openGraph: { type: "article", url: "/bayanihan-ontology" },
 };
 
