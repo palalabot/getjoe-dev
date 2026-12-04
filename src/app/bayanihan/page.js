@@ -403,6 +403,10 @@ export default function BayanihanPage() {
           ·{" "}
           <a href={REPO} className={link}>
             Source on GitHub
+          </a>{" "}
+          ·{" "}
+          <a href="/bayanihan-collab-skill" className={link}>
+            Try the sample Bayanihan collab skill
           </a>
         </p>
         <p className="mt-6">

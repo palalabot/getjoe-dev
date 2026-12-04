@@ -25,6 +25,14 @@ export const PROJECTS = [
     link: "/bayanihan",
   },
   {
+    category: "project",
+    title: "Bayanihan Collab Skill",
+    description:
+      "A sample Claude Code skill from Bayanihan Scrum that helps you ask teammates for input early, instead of waiting on waterfall hand-offs.",
+    tags: ["Claude Code", "Agile", "AI"],
+    link: "/bayanihan-collab-skill",
+  },
+  {
     category: "hobby",
     title: "Blogging the PH startup scene",
     description:
