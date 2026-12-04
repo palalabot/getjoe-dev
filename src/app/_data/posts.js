@@ -1,6 +1,28 @@
 /** @type {import("./types").BlogPost[]} Newest first. */
 export const POSTS = [
   {
+    slug: "ai-jobs-and-the-economy",
+    title: "AI is not taking jobs directly. It is changing who gets hired.",
+    description:
+      "My opinion on AI and jobs: AI changes which experts companies pay for, so they can cut senior roles and train new people more cheaply than before.",
+    date: "2026-12",
+    tags: ["AI", "Jobs", "Opinion"],
+    body: [
+      "This is my opinion, not research. I used to keep it as an appendix to my Bayanihan Scrum paper, but it is a different topic, so it gets its own post.",
+      { heading: "Keep the people, add the tools" },
+      "Companies can work alongside AI and keep their people. Staying competitive does not mean replacing humans. It means pairing them with good tools.",
+      { heading: "Not replaced, repriced" },
+      "AI is not taking jobs directly. What it changes is which highly paid experts a company needs. When an AI assistant can carry much of the know-how, a company can cut down on senior developers and train new ones faster and more cheaply than ever before.",
+      "The economy adds to the pressure, and AI is often the reason given for cuts that were coming anyway. But the real shift is in who gets hired, and at what price.",
+      { heading: "Not about the singularity" },
+      "The mood right now expects AI to end in a singularity, as in scenarios like AI 2027 (ai-2027.com). I am not writing about models or timelines. I care about keeping governance in human hands: who decides, who approves, and who is accountable.",
+      "Those questions matter for the AI we have today, which is useful, sometimes wrong, and still needs human judgment.",
+      {
+        callout: "AI is a tool for people, not a reason to let them go.",
+      },
+    ],
+  },
+  {
     slug: "bayanihan-scrum-code-review-story",
     title: "A hypothetical team, and a code review that took eleven minutes",
     description:

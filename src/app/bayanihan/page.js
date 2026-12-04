@@ -49,7 +49,7 @@ const PRINCIPLES = [
   ],
 ];
 
-// Agile Manifesto values [11], each paired with a Filipino value.
+// Agile Manifesto values [10], each paired with a Filipino value.
 const VALUES = [
   [
     "Individuals and interactions over processes and tools",
@@ -224,7 +224,6 @@ const REFERENCES = [
     "PublicAffairs.",
     "https://en.wikipedia.org/wiki/Erin_Meyer",
   ],
-  ["Kokotajlo, D. et al. AI 2027.", "", "https://ai-2027.com"],
   [
     "Beck, K. et al. (2001). Manifesto for Agile Software Development.",
     "",
@@ -318,9 +317,9 @@ export default function BayanihanPage() {
         <p>
           Agile is often taught as a list of ceremonies you get certified in,
           but its roots say otherwise. Scrum takes its name from a 1986 paper by
-          Takeuchi and Nonaka on Japanese product teams [12]. That thinking
+          Takeuchi and Nonaka on Japanese product teams [11]. That thinking
           comes from Total Quality Management (TQM): Deming&apos;s continuous
-          improvement [13], quality that everyone owns, and respect for the
+          improvement [12], quality that everyone owns, and respect for the
           people doing the work.
         </p>
         <p>
@@ -333,7 +332,7 @@ export default function BayanihanPage() {
 
       <Section n="3" title="Practices for team culture">
         <p>
-          The Agile Manifesto [11] never mentions standups. The daily meeting
+          The Agile Manifesto [10] never mentions standups. The daily meeting
           comes from Scrum and XP. If the team only finds out what a teammate is
           doing when the standup comes around, something is already wrong. The
           standup has become a ritual held because &ldquo;Scrum said so,&rdquo;
@@ -360,7 +359,7 @@ export default function BayanihanPage() {
           ))}
         </ul>
         <p>
-          The four values of the Agile Manifesto [11] still hold. Bayanihan
+          The four values of the Agile Manifesto [10] still hold. Bayanihan
           Scrum pairs each one with a Filipino value that most of us grew up
           with.
         </p>
@@ -568,33 +567,6 @@ export default function BayanihanPage() {
           Protected branches and required approvers can also enforce the risk
           tiers in section 4.
         </p>
-      </Section>
-
-      <Section n="Appendix B" title="AI, jobs and the economy">
-        <p>
-          This appendix is the author&apos;s opinion. It is not supported by the
-          research cited above.
-        </p>
-        <ul className="list-disc space-y-2 pl-6">
-          <li>
-            Companies can work alongside AI and keep their people. Staying
-            competitive does not require eliminating humans; it requires pairing
-            them with good tools.
-          </li>
-          <li>
-            The pressure on jobs comes mainly from the underlying economic
-            state, not from AI taking over. AI is often the stated reason rather
-            than the cause.
-          </li>
-          <li>
-            The current mood expects AI development to end in a singularity, as
-            in scenarios like AI 2027 [10]. This paper is not about models or
-            timelines. It is about keeping governance in human hands: who
-            decides, who approves, and who is accountable. Those practices
-            matter for the AI that exists today, which is useful, fallible, and
-            in need of human judgment.
-          </li>
-        </ul>
       </Section>
 
       <aside className="mt-10 border-l-2 border-line pl-5 text-[15px] leading-relaxed text-muted">
