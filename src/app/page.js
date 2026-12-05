@@ -31,11 +31,6 @@ const JSON_LD = [
 
 const SECTIONS = [
   ["Resume", "My one-page CV, also available as JSON", "/resume"],
-  [
-    "Experience",
-    "Where I've worked, and the longer path before that",
-    "/experience",
-  ],
   ["Projects", "Selected things I've built", "#projects"],
   [
     "Research: AI-assisted SDLC",

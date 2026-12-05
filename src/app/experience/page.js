@@ -1,4 +1,3 @@
-import ProjectCard from "../_components/ProjectCard";
 import { PROJECTS } from "../_data/projects";
 import resume from "../_data/resume.json";
 
@@ -94,14 +93,17 @@ export default function ExperiencePage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="mb-6 text-2xl font-bold text-foreground">Hobbies</h2>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <h2 className="mb-4 text-2xl font-bold text-foreground">Hobbies</h2>
+        <ul className="space-y-3">
           {PROJECTS.filter((p) => p.category === "hobby").map(
-            ({ category: _category, ...project }) => (
-              <ProjectCard key={project.title} {...project} />
+            ({ title, description }) => (
+              <li key={title}>
+                <p className="font-semibold text-foreground">{title}</p>
+                <p className="text-sm text-muted">{description}</p>
+              </li>
             ),
           )}
-        </div>
+        </ul>
       </section>
     </div>
   );

@@ -68,7 +68,7 @@ export default function RootLayout({ children }) {
               <ThemeToggle />
               <a
                 href="/experience"
-                className="hidden sm:inline-block rounded-full border border-foreground px-4 py-2 text-sm font-medium text-foreground transition hover:border-accent hover:text-accent"
+                className="rounded-full border border-foreground px-4 py-2 text-sm font-medium text-foreground transition hover:border-accent hover:text-accent"
               >
                 Experience
               </a>
@@ -80,7 +80,7 @@ export default function RootLayout({ children }) {
               </a>
               <a
                 href="/resume?download=1"
-                className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition hover:bg-accent"
+                className="hidden sm:inline-block rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition hover:bg-accent"
               >
                 Download Resume
               </a>
