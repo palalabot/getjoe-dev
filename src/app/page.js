@@ -1,5 +1,6 @@
 import ProjectCard from "./_components/ProjectCard";
 import { PROJECTS } from "./_data/projects";
+import { TOOLS } from "./_data/tools";
 import resume from "./_data/resume.json";
 
 const JSON_LD = [
@@ -144,6 +145,26 @@ export default function Home() {
             >
               <p className="font-semibold text-foreground">{title}</p>
               <p className="mt-1 text-sm text-muted">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mb-20">
+        <h2 className="mb-4 text-2xl font-bold text-foreground">Tools I Use</h2>
+        <ul className="flex flex-wrap items-center gap-x-8 gap-y-4 text-muted">
+          {TOOLS.map(({ name, path }) => (
+            <li key={name} className="flex items-center gap-2">
+              {path && (
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-6 w-6 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d={path} />
+                </svg>
+              )}
+              <span className="text-sm font-semibold">{name}</span>
             </li>
           ))}
         </ul>
