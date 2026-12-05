@@ -68,7 +68,7 @@ export default function RootLayout({ children }) {
               <ThemeToggle />
               <a
                 href="/experience"
-                className="hidden text-sm font-medium text-foreground transition hover:text-accent sm:inline"
+                className="hidden sm:inline-block rounded-full border border-foreground px-4 py-2 text-sm font-medium text-foreground transition hover:border-accent hover:text-accent"
               >
                 Experience
               </a>

@@ -1,10 +1,12 @@
+import ProjectCard from "../_components/ProjectCard";
+import { PROJECTS } from "../_data/projects";
 import resume from "../_data/resume.json";
 
 /** @type {import("next").Metadata} */
 export const metadata = {
   title: "Joe Palala, Experience | Where I've Worked",
   description:
-    "Where Joe Palala has worked as a full-stack engineer, and the longer path in web development before the roles on his resume.",
+    "Where Joe Palala has worked as a full-stack engineer, the longer path in web development before that, and his hobbies.",
   alternates: { canonical: "/experience" },
 };
 
@@ -28,13 +30,24 @@ export default function ExperiencePage() {
       <h1 className="mt-8 text-3xl font-bold leading-tight text-foreground md:text-4xl">
         Experience
       </h1>
-      <p className="mt-3 text-muted">
-        The details of each role are on{" "}
-        <a href="/resume" className={link}>
-          Joe Palala&apos;s resume
+      <div className="mt-6 flex flex-col gap-4 rounded-lg border border-line bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-semibold text-foreground">{resume.title}</p>
+          <p className="mt-1 text-sm text-muted">
+            The full story of each role is on{" "}
+            <a href="/resume" className={link}>
+              Joe Palala&apos;s resume
+            </a>
+            .
+          </p>
+        </div>
+        <a
+          href="/resume?download=1"
+          className="shrink-0 rounded-full bg-foreground px-4 py-2 text-center text-sm font-medium text-background transition hover:bg-accent"
+        >
+          Download Resume
         </a>
-        .
-      </p>
+      </div>
 
       <section className="mt-12">
         <h2 className="mb-4 text-2xl font-bold text-foreground">
@@ -78,6 +91,17 @@ export default function ExperiencePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="mb-6 text-2xl font-bold text-foreground">Hobbies</h2>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {PROJECTS.filter((p) => p.category === "hobby").map(
+            ({ category: _category, ...project }) => (
+              <ProjectCard key={project.title} {...project} />
+            ),
+          )}
+        </div>
       </section>
     </div>
   );
