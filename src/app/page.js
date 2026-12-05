@@ -1,5 +1,6 @@
 import HoverNote from "./_components/HoverNote";
 import ProjectCard from "./_components/ProjectCard";
+import { POSTS } from "./_data/posts";
 import { PROJECTS } from "./_data/projects";
 import resume from "./_data/resume.json";
 import { TOOLS } from "./_data/tools";
@@ -47,6 +48,13 @@ const WORK = [
     "/ai-assisted-sdlc",
   ],
 ];
+
+// Posts linked at the bottom of the homepage: two on AI, one on Laravel.
+const FEATURED_POSTS = [
+  "ai-jobs-and-the-economy",
+  "three-ai-skill-sets-to-install",
+  "laravel-rust-and-ai",
+].flatMap((slug) => POSTS.filter((p) => p.slug === slug));
 
 export default function Home() {
   return (
@@ -98,10 +106,6 @@ export default function Home() {
             className="text-accent underline underline-offset-2"
           >
             Joe Palala&apos;s resume
-          </a>{" "}
-          or{" "}
-          <a href="/blog" className="text-accent hover:underline">
-            read my blog
           </a>
           .
         </p>
@@ -196,6 +200,26 @@ export default function Home() {
             ),
           )}
         </div>
+      </section>
+
+      <section className="mt-20">
+        <h2 className="mb-6 text-2xl font-bold text-foreground">
+          <a href="/blog" className="hover:text-accent hover:underline">
+            Read my blog
+          </a>
+        </h2>
+        <ul className="space-y-4">
+          {FEATURED_POSTS.map(({ slug, title, description }) => (
+            <li key={slug}>
+              <a href={`/blog/${slug}`} className="group block">
+                <span className="font-semibold text-foreground group-hover:text-accent group-hover:underline">
+                  {title}
+                </span>
+                <span className="block text-sm text-muted">{description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
