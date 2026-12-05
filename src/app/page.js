@@ -30,28 +30,22 @@ const JSON_LD = [
   },
 ];
 
-const SECTIONS = [
-  ["Resume", "My one-page CV, also available as JSON", "/resume"],
-  ["Projects", "Selected things I've built", "#projects"],
-  [
-    "Research: AI-assisted SDLC",
-    "Notes on using AI across the software lifecycle: specs, review, tests",
-    "/ai-assisted-sdlc",
-  ],
-  [
-    "Research: Bayanihan Scrum",
-    "A side interest: notes on Agile for teams that work with AI",
-    "/bayanihan",
-  ],
-];
-
-const SKILLS = [
+// What I do, as one set of boxes. Boxes with an href link to more.
+/** @type {[string, string, string?][]} */
+const WORK = [
   [
     "Full-stack development",
     "Laravel, Next.js and Node.js on Shopify and SaaS systems, and other stacks when a project needs them",
   ],
-  ["Linux and Docker", "Server setup, containers and deployments"],
-  ["Network setup", "Basic LAN setup: routers, Wi-Fi and pfSense"],
+  [
+    "Servers and deployment",
+    "Linux, Docker and the pipelines that ship to them",
+  ],
+  [
+    "AI-assisted delivery",
+    "Using AI across the lifecycle: specs, review and tests",
+    "/ai-assisted-sdlc",
+  ],
 ];
 
 export default function Home() {
@@ -137,15 +131,37 @@ export default function Home() {
       <section className="mb-20">
         <h2 className="mb-4 text-2xl font-bold text-foreground">What I Do</h2>
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {SKILLS.map(([title, text]) => (
-            <li
-              key={title}
-              className="rounded-lg border border-line bg-card p-5 backdrop-blur-sm"
-            >
-              <p className="font-semibold text-foreground">{title}</p>
-              <p className="mt-1 text-sm text-muted">{text}</p>
-            </li>
-          ))}
+          {WORK.map(([title, text, href]) => {
+            const body = (
+              <>
+                <p className="font-semibold text-foreground">
+                  {title}
+                  {href && (
+                    <span aria-hidden="true" className="ml-1 text-accent">
+                      →
+                    </span>
+                  )}
+                </p>
+                <p className="mt-1 text-sm text-muted">{text}</p>
+              </>
+            );
+            const box =
+              "block h-full rounded-lg border border-line bg-card p-5";
+            return (
+              <li key={title}>
+                {href ? (
+                  <a
+                    href={href}
+                    className={`${box} transition hover:border-accent`}
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div className={box}>{body}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -168,24 +184,6 @@ export default function Home() {
           ))}
         </ul>
       </section>
-
-      <nav aria-labelledby="my-work" className="mb-20">
-        <h2 id="my-work" className="mb-4 text-2xl font-bold text-foreground">
-          My Work
-        </h2>
-        <ul className="space-y-4">
-          {SECTIONS.map(([title, text, href]) => (
-            <li key={title}>
-              <a href={href} className="group block">
-                <span className="font-semibold text-foreground group-hover:text-accent group-hover:underline">
-                  {title}
-                </span>
-                <span className="block text-sm text-muted">{text}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
 
       <section id="projects" className="scroll-mt-8">
         <h2 className="mb-8 text-2xl font-bold text-foreground">
