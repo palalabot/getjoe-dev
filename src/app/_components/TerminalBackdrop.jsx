@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 // How far the terminal text moves per pixel of page scroll. Below 1 so the
@@ -11,12 +12,67 @@ const PARALLAX = 0.35;
 // server HTML (not crawled, no render cost).
 // The text only moves when the page scrolls (parallax). It is rendered twice
 // so the offset can wrap around at half its height without a visible seam.
+// Typed one after another on /bayanihan, scrolling up like terminal output.
+const BAYANIHAN_LINES = [
+  "Bayanihan Scrum",
+  "collaboration makes things work better",
+  "faster is not always better",
+  "together, we carry the house",
+];
+
+// Types BAYANIHAN_LINES once, then stops on an empty prompt with the cursor.
+function BayanihanTyper() {
+  const [done, setDone] = useState(/** @type {string[]} */ ([]));
+  const [typed, setTyped] = useState("");
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDone(BAYANIHAN_LINES);
+      return;
+    }
+    if (index >= BAYANIHAN_LINES.length) return;
+    const line = BAYANIHAN_LINES[index];
+    if (typed.length < line.length) {
+      const t = setTimeout(() => setTyped(line.slice(0, typed.length + 1)), 70);
+      return () => clearTimeout(t);
+    }
+    // Pause on the finished line, then move it into the scrolled history.
+    const t = setTimeout(() => {
+      setDone((d) => [...d, line]);
+      setTyped("");
+      setIndex((i) => i + 1);
+    }, 1600);
+    return () => clearTimeout(t);
+  }, [typed, index]);
+
+  return (
+    <div className="terminal-backdrop__typer">
+      {done.map((line, i) => (
+        <p key={`${i}-${line}`} className="opacity-60">
+          <span className="text-accent">$</span> {line}
+        </p>
+      ))}
+      <p>
+        <span className="text-accent">$</span> {typed}
+        <span className="terminal-backdrop__cursor" />
+      </p>
+    </div>
+  );
+}
+
 export default function TerminalBackdrop() {
+  const isBayanihan = usePathname() === "/bayanihan";
   const [text, setText] = useState("");
+  // Set after mount so the decorative label stays out of the server HTML.
+  const [mounted, setMounted] = useState(false);
   /** @type {import("react").RefObject<HTMLDivElement | null>} */
   const scrollRef = useRef(null);
 
+  useEffect(() => setMounted(true), []);
+
   useEffect(() => {
+    if (isBayanihan) return;
     fetch("/terminal.json")
       .then((r) => r.json())
       // Repeat so one copy is taller than any viewport.
@@ -24,7 +80,7 @@ export default function TerminalBackdrop() {
         setText(Array(4).fill(lines.join("\n")).join("\n")),
       )
       .catch(() => {});
-  }, []);
+  }, [isBayanihan]);
 
   useEffect(() => {
     // The scrolling element only exists once the text has loaded.
@@ -61,7 +117,8 @@ export default function TerminalBackdrop() {
         <span className="terminal-bar__dot terminal-bar__dot--min" />
         <span className="terminal-bar__dot terminal-bar__dot--max" />
       </div>
-      {text && (
+      {mounted && isBayanihan && <BayanihanTyper />}
+      {text && !isBayanihan && (
         <div ref={scrollRef} className="terminal-backdrop__scroll">
           <pre className="terminal-backdrop__text">{text}</pre>
           <pre className="terminal-backdrop__text">{text}</pre>
