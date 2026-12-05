@@ -1,7 +1,7 @@
 import ProjectCard from "./_components/ProjectCard";
 import { PROJECTS } from "./_data/projects";
-import { TOOLS } from "./_data/tools";
 import resume from "./_data/resume.json";
+import { TOOLS } from "./_data/tools";
 
 const JSON_LD = [
   {
