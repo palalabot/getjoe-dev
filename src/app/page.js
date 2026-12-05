@@ -86,9 +86,13 @@ export default function Home() {
             <strong className="block font-semibold text-foreground">
               An idea I&apos;m pushing: Bayanihan Scrum
             </strong>
-            Working together: a shared understanding of how things work, pair
-            programming and XP. To me, Agile is a philosophy with roots in Total
-            Quality Management, not just a methodology.{" "}
+            Honestly, I don&apos;t love Agile as it is often run, where someone
+            just hands out &ldquo;do this, do that.&rdquo; I value my time as
+            much as the company&apos;s. If there is a way to save everyone time,
+            I would rather do that than keep building just to fill an eight-hour
+            day. Planning still matters, and it should make sure people
+            understand the job. Bayanihan Scrum is about working together: a
+            shared understanding of how things work, pair programming and XP.{" "}
             <a
               href="/bayanihan"
               className="text-accent underline underline-offset-2"
