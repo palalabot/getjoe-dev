@@ -1,6 +1,30 @@
 /** @type {import("./types").BlogPost[]} Newest first. */
 export const POSTS = [
   {
+    slug: "laravel-rust-and-ai",
+    title: "Why Laravel went Rust: riding the wave, not missing it",
+    description:
+      "Laravel announced a Rust version of the framework. My take as a Laravel developer: Rust is picking up, AI makes it practical, and Laravel chose to lead.",
+    date: "2026-12",
+    tags: ["Laravel", "Rust", "AI", "Opinion"],
+    body: [
+      "On December 1, 2026, Taylor Otwell announced the first beta of Laravel Rust. It is not a port of the PHP framework. It is Laravel reimagined in idiomatic Rust, on Axum and Tokio, with routing, sessions, auth, models, queues and mail. Laravel's own benchmarks put it at around 18 times faster than the PHP version on a minimal app.",
+      { heading: "Rust is picking up" },
+      "Rust has been one of the most admired languages among developers for years, and it keeps showing up in more places: tooling, infrastructure, and now web backends. My reading is that Laravel saw where this was heading and chose to ride the wave rather than be left behind. A framework that only speaks PHP risks watching its developers drift to other ecosystems.",
+      { heading: "AI made the timing right" },
+      "What kept most web teams away from Rust was how hard it is to write. AI changes that. Laravel says the new framework is designed for building with AI, and every new app ships with agent skills that teach coding agents how to write and test it. Otwell has said the Laravel team now writes Go and Rust thanks to AI. The cost of Rust dropped, so the speed is suddenly worth it.",
+      { heading: "Understanding comes with the framework" },
+      "A fair worry is whether teams will understand code in a harder language. I think Laravel answers that the way it always has. The framework is written to its own ideals: clear conventions, a familiar structure, and good documentation. Laravel developers will recognize the shape of a Laravel Rust app, and the docs fill in the rest.",
+      "That fits how I like to pick technology: tools that people can follow and learn from the docs, not ones that hide how they work.",
+      { heading: "What I would do" },
+      "It is a beta, and there is no conversion tool, so moving means rewriting. Laravel suggests running a PHP app and a Rust app side by side on the same database. I would start there: pick one slow part of a system, rebuild it in Laravel Rust with AI help, and see how it feels.",
+      {
+        callout:
+          "Rust was coming either way. Laravel chose to bring its conventions and docs with it.",
+      },
+    ],
+  },
+  {
     slug: "ai-jobs-and-the-economy",
     title: "AI is not taking jobs directly. It is changing who gets hired.",
     description:
