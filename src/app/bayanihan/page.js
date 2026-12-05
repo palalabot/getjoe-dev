@@ -104,7 +104,7 @@ const FLOW = [
 ];
 
 // Figure 2. Classic row: Scrum Guide timeboxes [2] scaled to a two-week
-// (80-hour) sprint. Bayanihan row: an illustrative proposal, not measured.
+// (80-hour) sprint. Bayanihan row: illustrative, not measured.
 /** @type {[string, [string, number][]][]} */
 const TIME_SPLIT = [
   [
@@ -301,7 +301,7 @@ export default function BayanihanPage() {
           >
             Joe Palala
           </a>{" "}
-          · Working paper · 2026
+          · An idea for Scrum teams · 2026
         </p>
       </header>
 
@@ -330,9 +330,11 @@ export default function BayanihanPage() {
           ))}
         </dl>
         <p className="mt-4 text-sm text-muted">
-          For startups and small teams that can afford to experiment. A
-          proposal, not yet tested across teams. The research behind it is
-          further down.
+          This is not a new version of Scrum. It is an idea that works with
+          Scrum as it is: with AI helping to build the code from the spec, the
+          team gets more room and time to collaborate. It suits startups and
+          small teams, and it has not yet been tested across teams. The research
+          behind it is further down.
         </p>
       </section>
 
@@ -385,7 +387,7 @@ export default function BayanihanPage() {
         <p>
           A note on terms. In classic machine learning,
           &ldquo;human-in-the-loop&rdquo; means people labeling and correcting
-          data to train a model. This paper means something different, which it
+          data to train a model. This page means something different, which it
           calls <em>collaboration-first</em>: people collaborate and decide
           first, and AI assists them. The test is whether the team still talks,
           questions and owns the outcome.
@@ -531,7 +533,7 @@ export default function BayanihanPage() {
           <figcaption className="text-muted">
             Figure 2. Share of a sprint by activity. The classic row scales the
             Scrum Guide&apos;s maximum timeboxes [2] to a two-week sprint. The
-            Bayanihan row is an illustration of the proposal, not a measurement.
+            Bayanihan row illustrates the idea; it is not a measurement.
           </figcaption>
         </figure>
       </Section>
@@ -579,11 +581,12 @@ export default function BayanihanPage() {
 
       <Section n="7" title="Limitations">
         <p>
-          This is a proposal. It has not been tested across teams, and there are
-          no metrics yet. Risk tiers and role boundaries will need tuning in
-          practice. Bayanihan Scrum is meant for startups and small teams that
-          can afford to experiment with how they work, not for large consulting
-          and BPO firms with big budgets and fixed delivery models.
+          This is an idea, not a finished method. It has not been tested across
+          teams, and there are no metrics yet. Risk tiers and role boundaries
+          will need tuning in practice. Bayanihan Scrum is meant for startups
+          and small teams that can afford to experiment with how they work, not
+          for large consulting and BPO firms with big budgets and fixed delivery
+          models.
         </p>
       </Section>
 
