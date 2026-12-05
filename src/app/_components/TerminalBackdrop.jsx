@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 // How far the terminal text moves per pixel of page scroll. Below 1 so the
@@ -61,8 +60,12 @@ function BayanihanTyper() {
   );
 }
 
-export default function TerminalBackdrop() {
-  const isBayanihan = usePathname() === "/bayanihan";
+/**
+ * Fixed window behind the page by default. With `inline` it is a normal block
+ * in the page flow that types BAYANIHAN_LINES, so it never sits under text.
+ * @param {{ inline?: boolean }} props
+ */
+export default function TerminalBackdrop({ inline = false }) {
   const [text, setText] = useState("");
   // Set after mount so the decorative label stays out of the server HTML.
   const [mounted, setMounted] = useState(false);
@@ -72,7 +75,7 @@ export default function TerminalBackdrop() {
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    if (isBayanihan) return;
+    if (inline) return;
     fetch("/terminal.json")
       .then((r) => r.json())
       // Repeat so one copy is taller than any viewport.
@@ -80,7 +83,7 @@ export default function TerminalBackdrop() {
         setText(Array(4).fill(lines.join("\n")).join("\n")),
       )
       .catch(() => {});
-  }, [isBayanihan]);
+  }, [inline]);
 
   useEffect(() => {
     // The scrolling element only exists once the text has loaded.
@@ -110,15 +113,18 @@ export default function TerminalBackdrop() {
   }, [text]);
 
   return (
-    <div className="terminal-backdrop" aria-hidden="true">
+    <div
+      className={`terminal-backdrop${inline ? " terminal-backdrop--inline" : ""}`}
+      aria-hidden="true"
+    >
       {/* Window title bar: decorative, the dots are not buttons. */}
       <div className="terminal-bar">
         <span className="terminal-bar__dot terminal-bar__dot--close" />
         <span className="terminal-bar__dot terminal-bar__dot--min" />
         <span className="terminal-bar__dot terminal-bar__dot--max" />
       </div>
-      {mounted && isBayanihan && <BayanihanTyper />}
-      {text && !isBayanihan && (
+      {mounted && inline && <BayanihanTyper />}
+      {text && !inline && (
         <div ref={scrollRef} className="terminal-backdrop__scroll">
           <pre className="terminal-backdrop__text">{text}</pre>
           <pre className="terminal-backdrop__text">{text}</pre>
