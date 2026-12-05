@@ -1,6 +1,55 @@
 /** @type {import("./types").BlogPost[]} Newest first. */
 export const POSTS = [
   {
+    slug: "nodejs-built-ins-you-no-longer-install",
+    title: "Node.js now ships what you used to npm install",
+    description:
+      "Recent Node.js versions run TypeScript, test your code and include SQLite out of the box. Fewer dependencies, less setup, same results.",
+    date: "2026-12",
+    tags: ["Node.js", "TypeScript", "Testing", "SQLite"],
+    body: [
+      "A new Node.js project used to start with a pile of dev dependencies: a TypeScript compiler, a test framework, a database driver. Recent versions of Node.js build many of these in. For small apps, scripts and services, you can skip a lot of that setup.",
+      { heading: "Run TypeScript directly" },
+      "Node.js can now run `.ts` files out of the box. It strips the type annotations at runtime and runs what is left, so you do not need `tsc` or `ts-node` just to execute a script.",
+      { code: "node app.ts", label: "terminal" },
+      "Two limits are worth knowing. Node does not type-check, so keep `tsc --noEmit` in CI if you want type errors caught. And it only strips types: syntax that needs real code generation, such as `enum` or `namespace`, needs an extra flag or a build step. Plain types, interfaces and annotations work fine.",
+      { heading: "A test runner in the box" },
+      "For most standard apps you no longer need Jest or Mocha. The built-in `node:test` module has `describe` and `it`, mocking, snapshot tests, watch mode and coverage reports.",
+      {
+        code: `import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+
+describe("add", () => {
+  it("adds two numbers", () => {
+    assert.equal(1 + 2, 3);
+  });
+});`,
+        label: "math.test.ts",
+      },
+      { code: "node --test --watch", label: "terminal" },
+      "Big projects with heavy mocking or custom reporters may still want a full framework. For everything else, the built-in runner is fast and has no dependencies to keep updated.",
+      { heading: "SQLite, built in" },
+      "Node.js also includes a SQLite database through `node:sqlite`. It can use a file on disk or live entirely in memory, which is handy for tests, small tools and prototypes.",
+      {
+        code: `import { DatabaseSync } from "node:sqlite";
+
+const db = new DatabaseSync(":memory:");
+db.exec("CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT)");
+db.prepare("INSERT INTO notes (body) VALUES (?)").run("hello");
+console.log(db.prepare("SELECT * FROM notes").all());`,
+        label: "db.ts",
+      },
+      { heading: "Also worth knowing" },
+      "A few older built-ins remove even more dependencies: `fetch` for HTTP requests, `--env-file=.env` instead of dotenv, and `node --watch` instead of nodemon.",
+      { heading: "Check your version" },
+      "These features arrived over several releases, and some are still marked experimental or print a warning. Use a current LTS version and check the Node.js docs for the exact status before relying on one in production.",
+      {
+        callout:
+          "Before you npm install the usual stack, check whether Node.js already ships it.",
+      },
+    ],
+  },
+  {
     slug: "larakube-kubernetes-deploys",
     title: "LaraKube: Kubernetes deploys for Laravel, minus the homework",
     description:
