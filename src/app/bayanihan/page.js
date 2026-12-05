@@ -17,7 +17,7 @@ const JSON_LD = {
     url: "https://www.getjoe.dev",
   },
   datePublished: "2026-11-14",
-  dateModified: "2026-12-04", // update when content changes
+  dateModified: "2026-12-05", // update when content changes
   mainEntityOfPage: "https://www.getjoe.dev/bayanihan",
   about: [
     "Agile software development",
@@ -29,6 +29,26 @@ const JSON_LD = {
 };
 
 const REPO = "https://github.com/palalabot/bayanihan-scrum";
+
+// Top-of-page summary: each problem and the Bayanihan Scrum answer.
+const OVERVIEW = [
+  [
+    "Daily standups turn into status reports, and people stay quiet instead of raising problems.",
+    "Collaboration sessions where the team asks for help, challenges assumptions and treats problems as gifts.",
+  ],
+  [
+    "Product, design and code drift apart, so reviews start from zero.",
+    "The team writes requirements, design and tasks together, so everyone knows how it is meant to work.",
+  ],
+  [
+    "Developers code alone in silos, and only one person understands each part.",
+    "Pair on the hard parts, ideally a developer and a QA engineer doing TDD, and peer review the rest.",
+  ],
+  [
+    "AI adds a new bottleneck: one person approving everything, and knowledge stuck in private chats.",
+    "AI assists but never gates. Each role checks its own work, review scales with risk, and everything is written down.",
+  ],
+];
 
 const PRINCIPLES = [
   ["Problems are gifts", "Finding a defect helps the team."],
@@ -285,52 +305,38 @@ export default function BayanihanPage() {
         </p>
       </header>
 
-      <section className="mt-8 border-l-2 border-accent pl-5">
-        <h2 className="mb-2 font-sans text-sm font-semibold uppercase tracking-[0.14em]">
-          Abstract
+      <section
+        aria-labelledby="overview"
+        className="mt-8 rounded-md border border-line p-5 font-sans"
+      >
+        <h2
+          id="overview"
+          className="mb-4 text-sm font-semibold uppercase tracking-[0.14em]"
+        >
+          Overview
         </h2>
-        <p className="text-muted">
-          Scrum assumes people will speak up, disagree and admit mistakes. Many
-          Filipino teams find that costly. This paper proposes replacing status
-          standups with collaboration sessions, and adding AI as an assistive
-          tool without making it a gate. AI reads, analyzes and flags. People
-          ask the questions, check the design and approve the spec.
-          Collaboration stays human.
+        <dl className="space-y-4 text-[15px] leading-relaxed">
+          {OVERVIEW.map(([problem, solution]) => (
+            <div key={problem} className="grid gap-1 sm:grid-cols-2 sm:gap-6">
+              <dt>
+                <span className="font-semibold">Problem: </span>
+                <span className="text-muted">{problem}</span>
+              </dt>
+              <dd>
+                <span className="font-semibold text-accent">Bayanihan: </span>
+                {solution}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4 text-sm text-muted">
+          For startups and small teams that can afford to experiment. A
+          proposal, not yet tested across teams. The research behind it is
+          further down.
         </p>
       </section>
 
-      <Section n="1" title="Problem">
-        <p>
-          The Scrum Guide assumes team members are comfortable speaking in
-          public, challenging estimates and questioning authority. In
-          organizations with high power distance [4][9], silence is often read
-          as agreement, QA softens feedback, and juniors defer to seniors.
-          Feedback arrives late and quality suffers.
-        </p>
-        <p>
-          Adding AI raises a second problem. If one person must approve every AI
-          output, the team has swapped one bottleneck for another.
-        </p>
-      </Section>
-
-      <Section n="2" title="Agile is a philosophy, not just a methodology">
-        <p>
-          Agile is often taught as a list of ceremonies you get certified in,
-          but its roots say otherwise. Scrum takes its name from a 1986 paper by
-          Takeuchi and Nonaka on Japanese product teams [11]. That thinking
-          comes from Total Quality Management (TQM): Deming&apos;s continuous
-          improvement [12], quality that everyone owns, and respect for the
-          people doing the work.
-        </p>
-        <p>
-          Seen this way, Agile is a philosophy about how people work together.
-          Bayanihan Scrum keeps that philosophy and fits it to Filipino teams.
-          Like neighbors carrying a house together, the team works side by side:
-          shared understanding, pair programming and Extreme Programming (XP).
-        </p>
-      </Section>
-
-      <Section n="3" title="Practices for team culture">
+      <Section n="1" title="Practices for team culture">
         <p>
           The Agile Manifesto [10] never mentions standups. The daily meeting
           comes from Scrum and XP. If the team only finds out what a teammate is
@@ -375,7 +381,7 @@ export default function BayanihanPage() {
         </ul>
       </Section>
 
-      <Section n="4" title="AI as an assistive tool">
+      <Section n="2" title="AI as an assistive tool">
         <p>
           A note on terms. In classic machine learning,
           &ldquo;human-in-the-loop&rdquo; means people labeling and correcting
@@ -394,7 +400,7 @@ export default function BayanihanPage() {
         </p>
       </Section>
 
-      <Section n="5" title="Structure">
+      <Section n="3" title="Structure">
         <p>
           Work moves through three plain-text artifacts, following the
           requirements, design and tasks flow of Kiro [5], with roles borrowed
@@ -530,13 +536,44 @@ export default function BayanihanPage() {
         </figure>
       </Section>
 
-      <Section n="6" title="The Scrum Master's role">
+      <Section n="4" title="The Scrum Master's role">
         <p>
           AI does not remove the Scrum Master; it sharpens the job. The Scrum
           Master owns story preparation, facilitates the session at each phase
           boundary, limits work in progress so review queues do not pile up, and
           watches for silence, such as no one questioning an AI suggestion this
           week.
+        </p>
+      </Section>
+
+      <Section n="5" title="Background: why teams go quiet">
+        <p>
+          The Scrum Guide assumes team members are comfortable speaking in
+          public, challenging estimates and questioning authority. In
+          organizations with high power distance [4][9], silence is often read
+          as agreement, QA softens feedback, and juniors defer to seniors.
+          Feedback arrives late and quality suffers.
+        </p>
+        <p>
+          Adding AI raises a second problem. If one person must approve every AI
+          output, the team has swapped one bottleneck for another.
+        </p>
+      </Section>
+
+      <Section n="6" title="Agile is a philosophy, not just a methodology">
+        <p>
+          Agile is often taught as a list of ceremonies you get certified in,
+          but its roots say otherwise. Scrum takes its name from a 1986 paper by
+          Takeuchi and Nonaka on Japanese product teams [11]. That thinking
+          comes from Total Quality Management (TQM): Deming&apos;s continuous
+          improvement [12], quality that everyone owns, and respect for the
+          people doing the work.
+        </p>
+        <p>
+          Seen this way, Agile is a philosophy about how people work together.
+          Bayanihan Scrum keeps that philosophy and fits it to Filipino teams.
+          Like neighbors carrying a house together, the team works side by side:
+          shared understanding, pair programming and Extreme Programming (XP).
         </p>
       </Section>
 
@@ -565,7 +602,7 @@ export default function BayanihanPage() {
         </dl>
         <p>
           Protected branches and required approvers can also enforce the risk
-          tiers in section 4.
+          tiers in section 2.
         </p>
       </Section>
 
