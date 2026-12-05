@@ -300,8 +300,25 @@ body {
   }
 }
 
+/* In-flow variant (/bayanihan): a block in the page, never under the text. */
+.terminal-backdrop--inline {
+  position: relative;
+  top: auto;
+  right: auto;
+  z-index: auto;
+  width: 100%;
+  height: 13rem;
+  margin-top: 2rem;
+  transform: none;
+}
+
+.terminal-backdrop--inline .terminal-backdrop__typer {
+  font-size: clamp(0.85rem, 2.4vw, 1.1rem);
+  opacity: 1;
+}
+
 /* Reading pages (blog) hide the terminal so it never sits under the text. */
-body:has(.hide-terminal) .terminal-backdrop {
+body:has(.hide-terminal) .terminal-backdrop:not(.terminal-backdrop--inline) {
   display: none;
 }
 
@@ -311,6 +328,11 @@ body:has(.hide-terminal) .terminal-backdrop {
 @media (max-width: 768px) {
   .terminal-backdrop {
     display: none;
+  }
+
+  /* The in-flow window does not sit under text, so it stays. */
+  .terminal-backdrop--inline {
+    display: block;
   }
 }
 

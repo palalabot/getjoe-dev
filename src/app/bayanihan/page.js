@@ -1,3 +1,5 @@
+import TerminalBackdrop from "../_components/TerminalBackdrop";
+
 /** @type {import("next").Metadata} */
 export const metadata = {
   title: "Bayanihan Scrum: Collaboration-First Workflow | Joe Palala",
@@ -253,7 +255,7 @@ const link = "text-accent underline underline-offset-2";
 
 export default function BayanihanPage() {
   return (
-    <article className="mx-auto w-full max-w-2xl px-6 py-10 font-serif text-[17px] leading-[1.75]">
+    <article className="hide-terminal mx-auto w-full max-w-2xl px-6 py-10 font-serif text-[17px] leading-[1.75]">
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD, no user input
@@ -283,6 +285,7 @@ export default function BayanihanPage() {
           </a>{" "}
           · Working paper · 2026
         </p>
+        <TerminalBackdrop inline />
       </header>
 
       <section className="mt-8 border-l-2 border-accent pl-5">
