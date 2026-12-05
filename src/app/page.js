@@ -1,3 +1,4 @@
+import HoverNote from "./_components/HoverNote";
 import ProjectCard from "./_components/ProjectCard";
 import { PROJECTS } from "./_data/projects";
 import resume from "./_data/resume.json";
@@ -81,6 +82,20 @@ export default function Home() {
           has been keeping existing systems running and modernizing them. Agile
           and AI-assisted delivery are side interests I research and write
           about.
+          <HoverNote label="An idea I'm pushing: Bayanihan Scrum">
+            <strong className="block font-semibold text-foreground">
+              An idea I&apos;m pushing: Bayanihan Scrum
+            </strong>
+            Working together: a shared understanding of how things work, pair
+            programming and XP. To me, Agile is a philosophy with roots in Total
+            Quality Management, not just a methodology.{" "}
+            <a
+              href="/bayanihan"
+              className="text-accent underline underline-offset-2"
+            >
+              Read more
+            </a>
+          </HoverNote>
         </p>
 
         <p className="mt-4 text-base text-muted">
@@ -153,26 +168,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="mb-20 border-l-2 border-accent pl-5">
-        <h2 className="mb-4 text-2xl font-bold text-foreground">
-          An Idea I&apos;m Pushing: Bayanihan
-        </h2>
-        <p className="text-muted">
-          Bayanihan Scrum is about working together: a shared understanding of
-          how things work, pair programming and Extreme Programming (XP). To me,
-          Agile is a philosophy, not just a methodology, and it has roots in
-          Total Quality Management (TQM).
-        </p>
-        <p className="mt-3">
-          <a
-            href="/bayanihan"
-            className="text-accent underline underline-offset-2"
-          >
-            Read about Bayanihan Scrum
-          </a>
-        </p>
       </section>
 
       <nav aria-labelledby="my-work" className="mb-20">
