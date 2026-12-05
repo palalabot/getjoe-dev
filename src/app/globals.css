@@ -171,9 +171,7 @@ body {
   box-shadow:
     10px 10px 0 0 var(--win-depth),
     0 30px 60px -20px rgb(0 0 0 / 0.35);
-  /* --drift is set by TerminalBackdrop.jsx: a short parallax on scroll. */
-  transform: translateY(var(--drift, 0px)) perspective(1400px) rotateY(-12deg)
-    rotateX(5deg);
+  transform: perspective(1400px) rotateY(-12deg) rotateX(5deg);
   transform-origin: right center;
   pointer-events: none;
   user-select: none;
@@ -221,14 +219,10 @@ body {
   background: var(--win-max);
 }
 
-/* Typed text, pinned to the bottom so the newest lines stay in view. */
+/* Moved by TerminalBackdrop.jsx as the page scrolls (parallax). */
 .terminal-backdrop__scroll {
-  position: absolute;
-  inset: 2rem 0 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
+  padding-top: 2rem;
+  will-change: transform;
 }
 
 .terminal-backdrop__text {
@@ -330,7 +324,9 @@ body:has(.hide-terminal) .terminal-backdrop:not(.terminal-backdrop--inline) {
   display: none;
 }
 
-/* Small screens: no terminal. It would sit under the page text. */
+/* Small screens: no terminal. It would sit under the page text and its
+   parallax distracts from reading. The scroll handler in TerminalBackdrop.jsx
+   returns early while it is hidden (offsetHeight is 0). */
 @media (max-width: 768px) {
   .terminal-backdrop {
     display: none;
