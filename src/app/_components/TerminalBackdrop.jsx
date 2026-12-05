@@ -20,7 +20,7 @@ const BAYANIHAN_LINES = [
   "together, we carry the house",
 ];
 
-// Types BAYANIHAN_LINES in a loop; finished lines scroll up and fall off.
+// Types BAYANIHAN_LINES once, then stops on an empty prompt with the cursor.
 function BayanihanTyper() {
   const [done, setDone] = useState(/** @type {string[]} */ ([]));
   const [typed, setTyped] = useState("");
@@ -31,14 +31,15 @@ function BayanihanTyper() {
       setDone(BAYANIHAN_LINES);
       return;
     }
-    const line = BAYANIHAN_LINES[index % BAYANIHAN_LINES.length];
+    if (index >= BAYANIHAN_LINES.length) return;
+    const line = BAYANIHAN_LINES[index];
     if (typed.length < line.length) {
       const t = setTimeout(() => setTyped(line.slice(0, typed.length + 1)), 70);
       return () => clearTimeout(t);
     }
     // Pause on the finished line, then move it into the scrolled history.
     const t = setTimeout(() => {
-      setDone((d) => [...d, line].slice(-6));
+      setDone((d) => [...d, line]);
       setTyped("");
       setIndex((i) => i + 1);
     }, 1600);
