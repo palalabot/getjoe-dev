@@ -1,6 +1,34 @@
 /** @type {import("./types").BlogPost[]} Newest first. */
 export const POSTS = [
   {
+    slug: "larakube-kubernetes-deploys",
+    title: "LaraKube: Kubernetes deploys for Laravel, minus the homework",
+    description:
+      "LaraKube Desktop provisions a hardened server, deploys your Laravel app on Kubernetes and writes plain manifests into your repo. Here is why I like the idea.",
+    date: "2026-12",
+    tags: ["Laravel", "Kubernetes", "DevOps", "Self-hosting"],
+    body: [
+      "Kubernetes has always been the grown-up way to run apps, and the hardest one to start with. LaraKube tries to close that gap. It is a free, open-source desktop app for macOS, Windows and Linux that sets up a server, deploys your apps to it on Kubernetes, and needs no account or sign-up.",
+      "Full disclosure: LaraKube is made by Luchavez Technologies, run by a friend of mine and a proud Laravel fanboy. So read my enthusiasm with that in mind.",
+      { heading: "From laptop to production in four steps" },
+      "The flow is short. Scaffold a project and run it on a local cluster with hot reload. Create a server on DigitalOcean, Hetzner, Google Cloud or AWS, or bring any fresh VPS over SSH. Add the tools you need. Then build the image, push it and roll it out, either by hand or from CI on every merge.",
+      "The project's demo video shows a Kubernetes server going up in about three minutes. That is not instant, but compared with setting up a cluster by hand, it is close enough.",
+      { heading: "Hardened by default" },
+      "The server comes locked down: a UFW firewall, fail2ban, key-only SSH, Let's Encrypt certificates and nightly backups to any S3-compatible bucket. These are the chores teams skip under deadline pressure, and getting them for free matters more to me than the speed.",
+      { heading: "No lock-in" },
+      "This is the part I like most. LaraKube writes plain Kubernetes manifests into your repo, and your apps keep running without it. A single k3s server runs everything at first. When you outgrow it, the same setup moves to managed Kubernetes such as DOKS, GKE or EKS.",
+      "That fits how I like to pick tools: the output is standard, readable and yours, so the team can understand it without the tool.",
+      { heading: "More than a deploy tool" },
+      "It can also install around 30 self-hosted tools with single sign-on, HTTPS, DNS and backups wired in: Forgejo for Git and CI, Outline for docs, Uptime Kuma, Grafana, Metabase, Vaultwarden and more. For a small team paying per seat for each of those, that is a real saving.",
+      { heading: "Caveats" },
+      "Laravel is where it started, and it now deploys a handful of other frameworks too. It is young, so check the docs for what is stable before you bet production on it. And if you want zero infrastructure work, the LaraKube docs themselves point to Laravel Cloud instead.",
+      {
+        callout:
+          "Kubernetes without the homework, and plain manifests you can walk away with.",
+      },
+    ],
+  },
+  {
     slug: "laravel-rust-and-ai",
     title: "Why Laravel went Rust: riding the wave, not missing it",
     description:
