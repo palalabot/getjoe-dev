@@ -155,8 +155,10 @@ body {
 
 /* A single terminal window sits behind the content, tilted slightly so it
    reads as an object with depth. The page itself is not framed. */
+/* Absolute, not fixed: the window scrolls away with the hero instead of
+   staying behind the whole page. Its text still parallaxes while visible. */
 .terminal-backdrop {
-  position: fixed;
+  position: absolute;
   top: 6.5rem;
   right: 4vw;
   z-index: -1;
