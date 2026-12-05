@@ -29,16 +29,13 @@ const JSON_LD = [
   },
 ];
 
-const COMPANIES = [
-  { name: "HeroTeams" },
-  { name: "Gappify" },
-  { name: "EnablesGroup" },
-  { name: "Myridius" },
-  { name: "Stratpoint", current: true },
-];
-
 const SECTIONS = [
   ["Resume", "My one-page CV, also available as JSON", "/resume"],
+  [
+    "Experience",
+    "Where I've worked, and the longer path before that",
+    "/experience",
+  ],
   ["Projects", "Selected things I've built", "#projects"],
   [
     "Research: AI-assisted SDLC",
@@ -206,63 +203,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <details className="group mt-6">
-          <summary className="cursor-pointer font-semibold text-foreground hover:text-accent">
-            Background
-            <span className="block text-sm font-normal text-muted">
-              The longer path, before the roles on my resume
-            </span>
-          </summary>
-          <div className="mt-4">
-            <p className="mb-6 max-w-3xl text-sm text-muted">
-              I held various roles in web development until 2020. The{" "}
-              <a
-                href="/resume"
-                className="text-accent underline underline-offset-2"
-              >
-                resume
-              </a>{" "}
-              is shortened to the recent ones, so this is the longer path.
-            </p>
-            <ol className="max-w-3xl space-y-4 border-l border-line pl-5">
-              {resume.background.map(({ title, period, text }) => (
-                <li key={title}>
-                  <p className="font-semibold text-foreground">
-                    {title}
-                    {period && (
-                      <span className="ml-2 text-sm font-normal text-muted">
-                        {period}
-                      </span>
-                    )}
-                  </p>
-                  <p className="mt-1 text-sm text-muted">{text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </details>
       </nav>
-
-      <section className="mb-20">
-        <h2 className="mb-4 text-2xl font-bold text-foreground">
-          Where I&apos;ve Worked
-        </h2>
-        <ul className="flex flex-wrap gap-3">
-          {COMPANIES.map(({ name, current }) => (
-            <li
-              key={name}
-              className="rounded-full border border-line bg-card px-4 py-1.5 text-sm font-semibold text-foreground"
-            >
-              {name}
-              {current && (
-                <span className="ml-2 text-xs font-medium text-accent">
-                  current
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
 
       {PROJECT_GROUPS.map(([category, heading], i) => (
         <section

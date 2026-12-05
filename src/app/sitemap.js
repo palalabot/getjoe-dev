@@ -5,6 +5,7 @@ export default function sitemap() {
   return [
     "",
     "/resume",
+    "/experience",
     "/contact",
     "/bayanihan",
     "/ai-assisted-sdlc",
