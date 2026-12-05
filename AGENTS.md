@@ -27,7 +27,7 @@ Next.js 16 (App Router, `src/app`), React 19, Tailwind CSS 4, plain JavaScript w
 
 - Content lives in `_data/`. Edit `resume.json` or `projects.js`, not the pages. Their shapes are typed in `_data/types.js`; `pnpm typecheck` fails if the content does not match.
 - Add JSDoc types to new components, props and data (`@param`, `@type`, `@typedef`). Keep files as `.js`/`.jsx`.
-- The nav "Download Resume" button opens `/resume?download=1`, which triggers the browser print dialog (Save as PDF). Keep the resume print-friendly and on one page.
+- The "Download Resume" button at the top of `/experience` opens `/resume?download=1`, which triggers the browser print dialog (Save as PDF). Keep the resume print-friendly and on one page.
 - Keep the design minimal and readable. Use the theme tokens in `globals.css`, not hard-coded colors, except on the resume page, which is intentionally plain white.
 - No phone number or home address in `resume.json`. The file is served publicly.
 - Commits: short single-line messages, no body.

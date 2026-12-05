@@ -78,12 +78,6 @@ export default function RootLayout({ children }) {
               >
                 Hire me
               </a>
-              <a
-                href="/resume?download=1"
-                className="hidden sm:inline-block rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition hover:bg-accent"
-              >
-                Download Resume
-              </a>
             </div>
           </nav>
 
