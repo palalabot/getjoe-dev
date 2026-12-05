@@ -32,7 +32,7 @@ const JSON_LD = {
 
 const REPO = "https://github.com/palalabot/bayanihan-scrum";
 
-// Top-of-page summary: each problem and the Bayanihan Scrum answer.
+// TL;DR at the top of the page: each problem and the Bayanihan Scrum answer.
 const OVERVIEW = [
   [
     "Daily standups turn into status reports, and people stay quiet instead of raising problems.",
@@ -309,14 +309,14 @@ export default function BayanihanPage() {
       </header>
 
       <section
-        aria-labelledby="overview"
+        aria-labelledby="tldr"
         className="mt-8 rounded-md border border-line p-5 font-sans"
       >
         <h2
-          id="overview"
+          id="tldr"
           className="mb-4 text-sm font-semibold uppercase tracking-[0.14em]"
         >
-          Overview
+          TL;DR
         </h2>
         <dl className="space-y-4 text-[15px] leading-relaxed">
           {OVERVIEW.map(([problem, solution]) => (
