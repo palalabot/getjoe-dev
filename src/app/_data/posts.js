@@ -9,7 +9,7 @@ export const POSTS = [
     tags: ["Laravel", "Kubernetes", "DevOps", "Self-hosting"],
     body: [
       "Kubernetes has always been the grown-up way to run apps, and the hardest one to start with. LaraKube tries to close that gap. It is a free, open-source desktop app for macOS, Windows and Linux that sets up a server, deploys your apps to it on Kubernetes, and needs no account or sign-up.",
-      "Full disclosure: LaraKube is made by Luchavez Technologies, run by a friend of mine and a proud Laravel fanboy. So read my enthusiasm with that in mind.",
+      "Full disclosure: LaraKube is made by [Luchtech](https://luchtech.dev/), run by a friend of mine and a proud Laravel fanboy. So read my enthusiasm with that in mind.",
       { heading: "From laptop to production in four steps" },
       "The flow is short. Scaffold a project and run it on a local cluster with hot reload. Create a server on DigitalOcean, Hetzner, Google Cloud or AWS, or bring any fresh VPS over SSH. Add the tools you need. Then build the image, push it and roll it out, either by hand or from CI on every merge.",
       "The project's demo video shows a Kubernetes server going up in about three minutes. That is not instant, but compared with setting up a cluster by hand, it is close enough.",
