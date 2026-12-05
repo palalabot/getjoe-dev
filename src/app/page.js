@@ -86,13 +86,8 @@ export default function Home() {
             <strong className="block font-semibold text-foreground">
               An idea I&apos;m pushing: Bayanihan Scrum
             </strong>
-            Honestly, I don&apos;t love Agile as it is often run, where someone
-            just hands out &ldquo;do this, do that.&rdquo; I value my time as
-            much as the company&apos;s. If there is a way to save everyone time,
-            I would rather do that than keep building just to fill an eight-hour
-            day. Planning still matters, and it should make sure people
-            understand the job. Bayanihan Scrum is about working together: a
-            shared understanding of how things work, pair programming and XP.{" "}
+            Collaboration is one of the main tenets of Agile. Bayanihan Scrum is
+            just about that: less time wasted, more shared understanding.{" "}
             <a
               href="/bayanihan"
               className="text-accent underline underline-offset-2"
