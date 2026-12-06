@@ -4,6 +4,7 @@ import { POSTS } from "./_data/posts";
 import { PROJECTS } from "./_data/projects";
 import resume from "./_data/resume.json";
 import { TOOLS } from "./_data/tools";
+import TerminalLoginLink from "./_components/TerminalLoginLink";
 
 const JSON_LD = [
   {
@@ -64,6 +65,7 @@ const FEATURED_POSTS = [
 export default function Home() {
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-12">
+      <TerminalLoginLink />
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD, no user input
@@ -173,10 +175,7 @@ export default function Home() {
             return (
               <li key={title}>
                 {href ? (
-                  <a
-                    href={href}
-                    className={box}
-                  >
+                  <a href={href} className={box}>
                     {body}
                   </a>
                 ) : (
@@ -187,8 +186,8 @@ export default function Home() {
           })}
         </ul>
         <p className="mt-4 text-sm text-muted">
-          * Basically a role similar to consulting, except I also write the
-          code rather than only the strategy.
+          * Basically a role similar to consulting, except I also write the code
+          rather than only the strategy.
         </p>
       </section>
 

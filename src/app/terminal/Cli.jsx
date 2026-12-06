@@ -28,21 +28,30 @@ product, design and code drift  -> write requirements, design and tasks together
 coding alone in silos           -> pair on the hard parts, review the rest
 AI as a new bottleneck          -> AI assists but never gates`;
 
+const HELP = `commands:
+  bs-cli --help       Bayanihan Scrum, the tiny CLI
+  bs-cli principles   the principles, one line each
+  bs-cli tldr         the problems it answers
+  whoami              who you are, and whose site this is
+  github              open github.com/palalabot
+  clear               clear the screen`;
+
 /** @type {Record<string, string>} */
 const COMMANDS = {
-  help: `commands: bs-cli --help, github, whoami, clear`,
+  help: HELP,
   "bs-cli": BS_HELP,
   "bs-cli --help": BS_HELP,
   "bs-cli principles": PRINCIPLES,
   "bs-cli tldr": TLDR,
   github: "https://github.com/palalabot",
-  whoami: "Joe Palala, senior full-stack engineer. See /resume",
+  whoami:
+    "guest, on the site of Joe Palala, senior full-stack engineer. See /resume",
 };
 
 /** Tiny fake shell: looks up each typed command in COMMANDS. */
 export default function Cli() {
   const [history, setHistory] = useState(
-    /** @type {[string, string][]} */ ([["", "type help to start"]]),
+    /** @type {[string, string][]} */ ([["", `logged in as guest\n\n${HELP}`]]),
   );
   const [input, setInput] = useState("");
 
