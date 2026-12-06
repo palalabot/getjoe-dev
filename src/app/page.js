@@ -41,16 +41,12 @@ const WORK = [
     "Laravel, Next.js and Node.js on Shopify and SaaS systems, and other stacks when a project needs them",
   ],
   [
-    "Forward deployed engineering",
-    "Embedding with a client team end to end: data migrations, PHP and Node.js-backed systems, and getting them live",
-  ],
-  [
     "Servers and deployment",
     "Linux, Docker and the pipelines that ship to them",
   ],
   [
-    "AI-assisted delivery",
-    "Using AI across the lifecycle: specs, review and tests",
+    "AI-assisted forward deployed engineering*",
+    "Embedding with a client team end to end, from data migrations to PHP and Node.js-backed systems, using AI across specs, review and tests",
     "/ai-assisted-sdlc",
   ],
 ];
@@ -173,6 +169,10 @@ export default function Home() {
             );
           })}
         </ul>
+        <p className="mt-4 text-sm text-muted">
+          * Basically a role similar to consulting, except I also write the
+          code rather than only the strategy.
+        </p>
       </section>
 
       <section className="mb-20">
