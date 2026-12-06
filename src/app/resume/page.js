@@ -6,7 +6,10 @@ export const metadata = {
   description:
     "Resume of Jose (Joe) Palala, a senior full-stack engineer working across front end, back end and servers.",
   // Also covers /resume?download=1.
-  alternates: { canonical: "/resume" },
+  alternates: {
+    canonical: "/resume",
+    types: { "application/json": "/resume.json" },
+  },
 };
 
 // Both names are searched, so each is the other's alternateName.

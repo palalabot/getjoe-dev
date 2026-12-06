@@ -5,6 +5,8 @@ export default function sitemap() {
   return [
     "",
     "/resume",
+    "/resume.json",
+    "/llms.txt",
     "/experience",
     "/contact",
     "/bayanihan",
