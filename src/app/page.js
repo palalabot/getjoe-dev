@@ -33,18 +33,21 @@ const JSON_LD = [
   },
 ];
 
-// What I do, as one set of boxes. Boxes with an href link to more.
-/** @type {[string, string, string?][]} */
+// What I do, as one set of boxes: icon path (24x24 stroke), title, text, optional link.
+/** @type {[string, string, string, string?][]} */
 const WORK = [
   [
+    "M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16",
     "Full-stack development",
     "Laravel, Next.js and Node.js on Shopify and SaaS systems, and other stacks when a project needs them",
   ],
   [
+    "M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01",
     "Servers and deployment",
     "Linux, Docker and the pipelines that ship to them",
   ],
   [
+    "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15v6M16 18h6",
     "AI-assisted forward deployed engineering*",
     "Embedding with a client team end to end, from data migrations to PHP and Node.js-backed systems, using AI across specs, review and tests",
     "/ai-assisted-sdlc",
@@ -137,9 +140,23 @@ export default function Home() {
       <section className="mb-20">
         <h2 className="mb-4 text-2xl font-bold text-foreground">What I Do</h2>
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {WORK.map(([title, text, href]) => {
+          {WORK.map(([icon, title, text, href]) => {
             const body = (
               <>
+                <svg
+                  className="mb-3 text-accent"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={icon} />
+                </svg>
                 <p className="font-semibold text-foreground">
                   {title}
                   {href && (
