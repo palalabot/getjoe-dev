@@ -109,14 +109,14 @@ export default function TerminalBackdrop({ inline = false }) {
     };
   }, [inline]);
 
-  // Print one whole line every 3 seconds, like command output.
+  // Print one whole line every 1.5 seconds, like command output.
   useEffect(() => {
     if (!typing || count >= lines.length) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCount(lines.length);
       return;
     }
-    const t = setTimeout(() => setCount((c) => c + 1), count ? 3000 : 0);
+    const t = setTimeout(() => setCount((c) => c + 1), count ? 1500 : 0);
     return () => clearTimeout(t);
   }, [typing, lines, count]);
 
@@ -136,8 +136,10 @@ export default function TerminalBackdrop({ inline = false }) {
       {mounted && !inline && (
         <div className="terminal-backdrop__scroll">
           <pre className="terminal-backdrop__text">
-            {count > 0 ? lines.slice(0, count).join("\n") : "joe@getjoe:~$ "}
+            {/* Prompt and cursor stay on top; newest output sits under it. */}
+            {"joe@getjoe:~$ "}
             <span className="terminal-backdrop__cursor" />
+            {count > 0 && `\n${lines.slice(0, count).reverse().join("\n")}`}
           </pre>
         </div>
       )}

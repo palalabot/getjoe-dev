@@ -178,6 +178,8 @@ body {
   transform-origin: right center;
   pointer-events: none;
   user-select: none;
+  /* Fixed box: its text can never change the page layout. */
+  contain: strict;
 }
 
 /* Title bar. Decorative only: the dots are not buttons, and the title comes
@@ -222,13 +224,13 @@ body {
   background: var(--win-max);
 }
 
-/* Typed text, pinned to the bottom so the newest lines stay in view. */
+/* Newest line on top; older lines slide down and clip at the bottom. */
 .terminal-backdrop__scroll {
   position: absolute;
   inset: 2rem 0 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   overflow: hidden;
 }
 
