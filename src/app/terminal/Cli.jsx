@@ -87,6 +87,8 @@ export default function Cli() {
         </label>
         <input
           id="cli"
+          // biome-ignore lint/a11y/noAutofocus: focus moves here right after login
+          autoFocus
           value={input}
           onChange={(e) => setInput(e.target.value)}
           autoComplete="off"
