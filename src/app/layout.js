@@ -1,5 +1,6 @@
 import "./globals.css";
 import TerminalBackdrop from "./_components/TerminalBackdrop";
+import SecretCode from "./_components/SecretCode";
 import ThemeToggle from "./_components/ThemeToggle";
 
 const TITLE = "Joe Palala | Senior Full-Stack Engineer";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }) {
           Skip to content
         </a>
         <TerminalBackdrop />
+        <SecretCode />
         <div className="flex min-h-screen flex-col">
           <nav
             aria-label="Main"
