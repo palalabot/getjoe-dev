@@ -13,6 +13,8 @@ const JSON_LD = [
     alternateName: "Jose Palala",
     jobTitle: "Senior Full-Stack Engineer",
     knowsAbout: [
+      "Forward deployed engineering",
+      "Data migration",
       "Agile software development",
       "Scrum",
       "Bayanihan Scrum",
@@ -37,6 +39,10 @@ const WORK = [
   [
     "Full-stack development",
     "Laravel, Next.js and Node.js on Shopify and SaaS systems, and other stacks when a project needs them",
+  ],
+  [
+    "Forward deployed engineering",
+    "Embedding with a client team end to end: data migrations, PHP and Node.js-backed systems, and getting them live",
   ],
   [
     "Servers and deployment",
