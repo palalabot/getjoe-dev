@@ -124,6 +124,16 @@ body {
   outline-offset: 2px;
 }
 
+/* /terminal prompt fields: an underline instead of a box, like a shell line. */
+.terminal-input {
+  border-bottom: 1px solid transparent;
+}
+
+.terminal-input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
 /* ---------- 3D logo ---------- */
 
 /* Extruded text: stacked hard shadows, no blur. Lifts slightly on hover. */

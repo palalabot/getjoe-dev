@@ -67,7 +67,7 @@ export default function Cli() {
   };
 
   return (
-    <div className="rounded-lg border border-line bg-card p-4 font-mono text-sm">
+    <div>
       <div role="log" aria-live="polite" className="whitespace-pre-wrap">
         {history.map(([cmd, out], i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: append-only log
@@ -94,7 +94,7 @@ export default function Cli() {
           autoComplete="off"
           spellCheck={false}
           aria-label="Command"
-          className="flex-1 bg-transparent text-foreground outline-none focus-visible:ring-1 focus-visible:ring-accent"
+          className="flex-1 terminal-input bg-transparent text-foreground caret-accent"
         />
       </form>
     </div>

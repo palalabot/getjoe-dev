@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function TerminalPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 py-12">
+    <div className="hide-terminal mx-auto w-full max-w-3xl px-6 py-12">
       <h1 className="mb-6 text-2xl font-bold text-foreground">
         Terminal login
       </h1>
@@ -33,7 +33,17 @@ export default function TerminalPage() {
         </a>
         . Or log in as guest below.
       </p>
-      <Login />
+      {/* Same window chrome as the homepage terminal, in the site's theme. */}
+      <div className="relative overflow-hidden rounded-xl border border-line bg-card pt-8 shadow-sm">
+        <div className="terminal-bar" aria-hidden="true">
+          <span className="terminal-bar__dot terminal-bar__dot--close" />
+          <span className="terminal-bar__dot terminal-bar__dot--min" />
+          <span className="terminal-bar__dot terminal-bar__dot--max" />
+        </div>
+        <div className="p-5 font-mono text-sm leading-relaxed">
+          <Login />
+        </div>
+      </div>
     </div>
   );
 }

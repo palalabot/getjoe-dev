@@ -38,7 +38,7 @@ export default function Login() {
   if (step === CODE.length) return <Cli />;
 
   return (
-    <div className="rounded-lg border border-line bg-card p-4 font-mono text-sm">
+    <div>
       <p>
         <span className="text-accent">login:</span> guest
       </p>
@@ -59,7 +59,7 @@ export default function Login() {
           setWrong(next === 0 && step > 0);
           setStep(next);
         }}
-        className="w-32 bg-transparent text-foreground outline-none focus-visible:ring-1 focus-visible:ring-accent"
+        className="w-32 terminal-input bg-transparent text-foreground caret-accent"
       />
       <p role="alert" className="mt-2 text-muted">
         {wrong ? "wrong passcode, try again" : ""}
