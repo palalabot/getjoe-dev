@@ -169,13 +169,13 @@ export default function Home() {
               </>
             );
             const box =
-              "block h-full rounded-lg border border-line bg-card p-5";
+              "block h-full rounded-lg border border-line bg-card p-5 transition hover:-translate-y-1 hover:border-accent hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0";
             return (
               <li key={title}>
                 {href ? (
                   <a
                     href={href}
-                    className={`${box} transition hover:border-accent`}
+                    className={box}
                   >
                     {body}
                   </a>
