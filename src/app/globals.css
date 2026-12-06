@@ -163,7 +163,8 @@ body {
   right: 4vw;
   z-index: -1;
   width: min(42vw, 600px);
-  height: min(68vh, 540px);
+  /* Short enough that, after the drift, it ends above "What I Do". */
+  height: min(55vh, 440px);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 12px;

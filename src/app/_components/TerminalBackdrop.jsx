@@ -58,14 +58,14 @@ function BayanihanTyper() {
 
 /**
  * Decorative terminal window beside the homepage hero. As the page scrolls it
- * drifts a short way (parallax), then types out /terminal.json. Lines are
+ * drifts a short way (parallax), then prints /terminal.json a line at a time. Lines are
  * fetched after mount, so nothing is in the server HTML.
  * With `inline` it is a normal block in the page flow that types
  * BAYANIHAN_LINES, so it never sits under text.
  * @param {{ inline?: boolean }} props
  */
 export default function TerminalBackdrop({ inline = false }) {
-  const [full, setFull] = useState("");
+  const [lines, setLines] = useState(/** @type {string[]} */ ([]));
   const [count, setCount] = useState(0);
   const [typing, setTyping] = useState(false);
   // Set after mount so the decorative label stays out of the server HTML.
@@ -79,7 +79,7 @@ export default function TerminalBackdrop({ inline = false }) {
     if (inline) return;
     fetch("/terminal.json")
       .then((r) => r.json())
-      .then((/** @type {string[]} */ lines) => setFull(lines.join("\n")))
+      .then((/** @type {string[]} */ l) => setLines(l))
       .catch(() => {});
   }, [inline]);
 
@@ -109,16 +109,16 @@ export default function TerminalBackdrop({ inline = false }) {
     };
   }, [inline]);
 
-  // Type the text out once, a few characters per frame.
+  // Print one whole line every 3 seconds, like command output.
   useEffect(() => {
-    if (!typing || !full || count >= full.length) return;
+    if (!typing || count >= lines.length) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCount(full.length);
+      setCount(lines.length);
       return;
     }
-    const t = setTimeout(() => setCount((c) => c + 4), 16);
+    const t = setTimeout(() => setCount((c) => c + 1), count ? 3000 : 0);
     return () => clearTimeout(t);
-  }, [typing, full, count]);
+  }, [typing, lines, count]);
 
   return (
     <div
@@ -136,7 +136,7 @@ export default function TerminalBackdrop({ inline = false }) {
       {mounted && !inline && (
         <div className="terminal-backdrop__scroll">
           <pre className="terminal-backdrop__text">
-            {count > 0 ? full.slice(0, count) : "joe@getjoe:~$ "}
+            {count > 0 ? lines.slice(0, count).join("\n") : "joe@getjoe:~$ "}
             <span className="terminal-backdrop__cursor" />
           </pre>
         </div>
