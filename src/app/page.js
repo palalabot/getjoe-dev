@@ -75,7 +75,7 @@ export default function Home() {
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-accent">
           Portfolio
         </p>
-        <h1 className="mb-6 text-4xl font-extrabold leading-tight text-foreground md:text-5xl">
+        <h1 className="mb-6 text-3d text-4xl font-extrabold leading-tight text-foreground md:text-5xl">
           Joe Palala, Senior Full-Stack Engineer
         </h1>
 
@@ -120,7 +120,7 @@ export default function Home() {
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             href="mailto:hello@getjoe.dev"
-            className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-background transition hover:opacity-90"
+            className="block-3d rounded-full border border-foreground bg-accent px-5 py-2.5 text-sm font-semibold text-background"
           >
             Email me
           </a>
@@ -171,7 +171,7 @@ export default function Home() {
               </>
             );
             const box =
-              "block h-full rounded-lg border border-line bg-card p-5 transition hover:-translate-y-1 hover:border-accent hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+              "block-3d block h-full rounded-lg border border-line bg-card p-5";
             return (
               <li key={title}>
                 {href ? (

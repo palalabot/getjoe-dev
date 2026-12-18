@@ -199,6 +199,34 @@ button.tron__key:focus-visible {
     6px 6px 0 var(--logo-depth);
 }
 
+/* Flat 3D for the homepage: the same hard-shadow extrusion as the logo. */
+.text-3d {
+  text-shadow:
+    1px 1px 0 var(--line),
+    2px 2px 0 var(--line),
+    3px 3px 0 var(--line);
+}
+
+.block-3d {
+  box-shadow: 5px 5px 0 var(--line);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.block-3d:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--accent);
+  box-shadow: 7px 7px 0 var(--accent);
+}
+
+/* Only clickable blocks press down. */
+a.block-3d:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--accent);
+}
+
 /* ---------- Terminal backdrop (one app window behind the page) ---------- */
 
 /* A single terminal window sits behind the content, tilted slightly so it
@@ -396,6 +424,14 @@ body:has(.hide-terminal) .terminal-backdrop:not(.terminal-backdrop--inline) {
 @media (prefers-reduced-motion: reduce) {
   .logo-3d,
   .logo-3d:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .block-3d,
+  a.block-3d:hover,
+  .block-3d:hover,
+  a.block-3d:active {
     transition: none;
     transform: none;
   }

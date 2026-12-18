@@ -1,5 +1,5 @@
 const CARD =
-  "group block rounded-lg border border-line bg-card p-6 shadow-sm backdrop-blur-sm transition-colors";
+  "group block-3d block rounded-lg border border-line bg-card p-6 backdrop-blur-sm";
 
 /** @param {Omit<import("../_data/types").Project, "category">} props */
 export default function ProjectCard({ title, description, tags, link }) {
