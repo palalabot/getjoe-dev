@@ -1,0 +1,9 @@
+/* TEAM */
+Developer: Joe Palala
+Contact: hello@getjoe.dev
+From: Metro Manila, Philippines
+
+/* SITE */
+Language: English
+Standards: HTML5, CSS3
+Components: Next.js, React, Tailwind CSS

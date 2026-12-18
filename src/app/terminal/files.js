@@ -24,6 +24,21 @@ Share knowledge through shared AI knowledge docs.
 
 More: /bayanihan`;
 
+export const PRINCIPLES = `Problems are gifts            finding a defect helps the team
+Disagreement is respect       silence is not respect
+Failure is data               hidden mistakes are the real failure
+Ask early                     a question today is cheaper than a bug next week
+Challenge ideas, never people critique requirements, designs and code
+Improve continuously          do not wait for the retrospective
+Everyone teaches              no single point of failure
+Safety is everyone's job      not only the Scrum Master's
+Make knowledge portable       shared knowledge is the key`;
+
+export const TLDR = `standups become status reports  -> collaboration sessions
+product, design and code drift  -> write requirements, design and tasks together
+coding alone in silos           -> pair on the hard parts, review the rest
+AI as a new bottleneck          -> AI assists but never gates`;
+
 /** What `neofetch` prints beside the logo, all from resume.json. */
 export const NEOFETCH = [
   "guest@joeos",
