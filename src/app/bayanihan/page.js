@@ -411,6 +411,14 @@ export default function BayanihanPage() {
           house. Maybe there is a way through Hermes or similar tools.
         </p>
         <p>
+          Email could also be a medium of exchange between two AIs on different
+          machines. Git already has a patching system for this: an agent turns
+          its work into a patch with <code>git format-patch</code>, sends it
+          from its own email address to the agent on a workmate&apos;s laptop,
+          and that agent applies it with <code>git am</code>. A person still
+          reads the patch at the gate before it goes in.
+        </p>
+        <p>
           <strong className="font-semibold">
             Humans are still needed at the gate.
           </strong>{" "}
