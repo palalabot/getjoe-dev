@@ -12,6 +12,7 @@ export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/" },
+  authors: [{ name: "Joe Palala", url: "/humans.txt" }],
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
