@@ -14,7 +14,7 @@ const cat = (dir, path) =>
 
 // llms.txt convention (llmstxt.org): a plain map AI agents can read to find the resume.
 export function GET() {
-  const body = `# Jose (Joe) Palala
+  const body = `# ${resume.name}
 
 > ${resume.title}. ${resume.summary}
 

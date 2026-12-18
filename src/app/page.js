@@ -1,10 +1,10 @@
 import HoverNote from "./_components/HoverNote";
 import ProjectCard from "./_components/ProjectCard";
+import TerminalLoginLink from "./_components/TerminalLoginLink";
 import { POSTS } from "./_data/posts";
 import { PROJECTS } from "./_data/projects";
 import resume from "./_data/resume.json";
 import { TOOLS } from "./_data/tools";
-import TerminalLoginLink from "./_components/TerminalLoginLink";
 
 const JSON_LD = [
   {
