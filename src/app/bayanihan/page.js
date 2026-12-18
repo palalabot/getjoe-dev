@@ -408,7 +408,7 @@ export default function BayanihanPage() {
           going all out agentic, with agents handing work to other agents. The
           missing link, as I see it, is a way to reward agents for doing their
           tasks, the way a community recognizes a neighbor who helps carry the
-          house. I do not have that answer yet.
+          house. Maybe there is a way through Hermes or similar tools.
         </p>
         <p>
           <strong className="font-semibold">
