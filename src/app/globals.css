@@ -54,7 +54,8 @@
   }
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+.tron {
   --background: #050806;
   --foreground: #d8f5df;
   --muted: #8aa594;
@@ -132,6 +133,43 @@ body {
 .terminal-input:focus-visible {
   outline: none;
   border-bottom-color: var(--accent);
+}
+
+/* The passcode keyboard: always the dark palette, bare glowing letters. */
+.tron {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.tron__key {
+  text-shadow: 0 0 6px var(--accent);
+}
+
+button.tron__key:hover,
+button.tron__key:focus-visible {
+  color: var(--accent);
+}
+
+/* Hint: the next key of the passcode. */
+.tron__key.tron__key--next {
+  color: var(--accent);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-shadow: 0 0 10px var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tron__key--next {
+    animation: tron-pulse 0.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes tron-pulse {
+  to {
+    text-shadow:
+      0 0 4px var(--accent),
+      0 0 24px var(--accent);
+  }
 }
 
 /* ---------- 3D logo ---------- */
