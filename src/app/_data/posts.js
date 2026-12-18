@@ -1,6 +1,27 @@
 /** @type {import("./types").BlogPost[]} Newest first. */
 export const POSTS = [
   {
+    slug: "making-the-site-more-lively",
+    title: "Making my site more lively",
+    description:
+      "The new getjoe.dev is more lively: a small terminal game, things that move, and simple text files for AI agents and people.",
+    date: "2026-12",
+    tags: ["Portfolio", "Next.js", "Design"],
+    body: [
+      "My old site worked. It showed my projects and my resume. But it felt a bit quiet, so I made it more lively and kept it easy to read.",
+      { heading: "A small game" },
+      "There is now a hidden terminal game. To get in, use the Konami code on your keyboard or on the one on the screen. It starts up, throws confetti and lets you type commands.",
+      "Try `neofetch`, `ls` and `cat`. You can also ask `bs-cli` about Bayanihan Scrum. It is only a game, so you cannot break anything.",
+      { heading: "Things that move" },
+      "On the homepage, a terminal in the background types by itself. Cards move up when you point at them. I also added icons, a list of the tools I use and some flat 3D shadows. They are small changes, but the page feels more alive.",
+      { heading: "For AI agents too" },
+      "People like games, but AI agents do not need to play them. Everything the terminal says is also in [llms.txt](https://www.getjoe.dev/llms.txt), including the skills. There is also a [humans.txt](https://www.getjoe.dev/humans.txt) file that says who made the site.",
+      {
+        callout: "Fun for people, simple for machines, and easy to read.",
+      },
+    ],
+  },
+  {
     slug: "nodejs-built-ins-you-no-longer-install",
     title: "Node.js now ships what you used to npm install",
     description:
