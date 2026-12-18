@@ -86,7 +86,15 @@ export default function RootLayout({ children }) {
           </main>
 
           <footer className="px-6 py-12 text-center text-sm text-muted print:hidden">
-            (c) {year} - Built with Next.js and Intentional Engineering
+            (c) {year} - Built with Next.js and{" "}
+            {/* /terminal marks itself "unintentional" and flips the word. */}
+            <span className="[body:has(.unintentional)_&]:hidden">
+              Intentional
+            </span>
+            <span className="hidden [body:has(.unintentional)_&]:inline">
+              Unintentional
+            </span>{" "}
+            Engineering
           </footer>
         </div>
       </body>

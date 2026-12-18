@@ -2,7 +2,7 @@
 
 import { gsap } from "gsap";
 import { useEffect, useRef, useState } from "react";
-import { HOME } from "./files";
+import { HOME, NEOFETCH } from "./files";
 import { run as runFs } from "./shell";
 
 const BS_HELP = `bs-cli: Bayanihan Scrum, collaboration-first Agile
@@ -31,7 +31,21 @@ product, design and code drift  -> write requirements, design and tasks together
 coding alone in silos           -> pair on the hard parts, review the rest
 AI as a new bottleneck          -> AI assists but never gates`;
 
+const BANNER = String.raw`    _  ___  _____ ___  ____
+ _ | |/ _ \| ____/ _ \/ ___|
+| || | | | |  _|| | | \___ \
+| || | |_| | |__| |_| |___) |
+ \__/ \___/|_____\___/|____/`;
+
+const BOOT = [
+  "JOEOS booting...",
+  "[ ok ] mounting /home/joe",
+  "[ ok ] loading skills",
+  "[ ok ] starting zsh",
+];
+
 const HELP = `commands:
+  neofetch            system info
   ls, cd, cat, pwd    browse the files (try: ls skills)
   exit                leave the terminal (Esc restores the window)
   bs-cli --help       Bayanihan Scrum, the tiny CLI
@@ -44,6 +58,7 @@ const HELP = `commands:
 /** @type {Record<string, string>} */
 const COMMANDS = {
   help: HELP,
+  neofetch: NEOFETCH,
   "bs-cli": BS_HELP,
   "bs-cli --help": BS_HELP,
   "bs-cli principles": PRINCIPLES,
@@ -110,10 +125,20 @@ function party(layer) {
  * @param {{ onExit: () => void }} props */
 export default function Cli({ onExit }) {
   const [history, setHistory] = useState(
-    /** @type {[string, string][]} */ ([["", `logged in as guest\n\n${HELP}`]]),
+    /** @type {[string, string][]} */ ([
+      ["", "Welcome, guest. Type help for commands, or try ls."],
+    ]),
   );
   const [input, setInput] = useState("");
   const [max, setMax] = useState(true);
+  const [greet, setGreet] = useState(true);
+  // Boot lines shown so far; any key or click skips the rest.
+  const [boot, setBoot] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? BOOT.length
+      : 0,
+  );
+  const booting = boot < BOOT.length;
   const [cwd, setCwd] = useState(/** @type {string[]} */ ([]));
   /** @type {import("react").RefObject<HTMLDialogElement | null>} */
   const dialog = useRef(null);
@@ -136,6 +161,12 @@ export default function Cli({ onExit }) {
     return () => confetti?.revert();
   }, []);
 
+  useEffect(() => {
+    if (boot >= BOOT.length) return;
+    const t = setTimeout(() => setBoot(boot + 1), 350);
+    return () => clearTimeout(t);
+  }, [boot]);
+
   // Keep the prompt in view as output grows.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on new output
   useEffect(() => {
@@ -147,7 +178,10 @@ export default function Cli({ onExit }) {
     e.preventDefault();
     const cmd = input.trim().replace(/\s+/g, " ");
     setInput("");
-    if (cmd === "clear") return setHistory([]);
+    if (cmd === "clear") {
+      setGreet(false);
+      return setHistory([]);
+    }
     if (cmd === "exit") return onExit();
     if (cmd === "github") window.open(COMMANDS.github, "_blank", "noopener");
     const file = runFs(HOME, cwd, cmd);
@@ -163,6 +197,12 @@ export default function Cli({ onExit }) {
   return (
     <dialog
       ref={dialog}
+      onKeyDown={(e) => {
+        if (!booting || e.key === "Tab") return;
+        e.preventDefault();
+        setBoot(BOOT.length);
+      }}
+      onClick={() => setBoot(BOOT.length)}
       // The close event is late: ignore it if the effect has reopened the dialog.
       onClose={() => {
         if (!dialog.current?.open) setMax(false);
@@ -208,16 +248,43 @@ export default function Cli({ onExit }) {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
       />
-      <div role="log" aria-live="polite" className="whitespace-pre-wrap">
+      {booting && (
+        <p className="whitespace-pre-wrap text-muted">
+          {BOOT.slice(0, boot).join("\n")}
+        </p>
+      )}
+      {greet && !booting && (
+        <pre
+          role="img"
+          aria-label="JOEOS"
+          className="mb-3 font-mono leading-tight text-accent"
+        >
+          {BANNER}
+        </pre>
+      )}
+      <div
+        role="log"
+        aria-live="polite"
+        className={`whitespace-pre-wrap ${booting ? "sr-only" : ""}`}
+      >
         {history.map(([cmd, out], i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: append-only log
           <div key={i} className="mb-2">
             {cmd && <p className="text-accent">{cmd}</p>}
-            {out && <p className="text-muted">{linkify(out)}</p>}
+            {out && cmd.endsWith("$ neofetch") ? (
+              <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
+                <pre aria-hidden="true" className="leading-tight text-accent">
+                  {BANNER}
+                </pre>
+                <p className="min-w-0 flex-1 basis-64 text-muted">{out}</p>
+              </div>
+            ) : (
+              out && <p className="text-muted">{linkify(out)}</p>
+            )}
           </div>
         ))}
       </div>
-      <form onSubmit={run} className="flex gap-2">
+      <form onSubmit={run} className={booting ? "sr-only" : "flex gap-2"}>
         <label htmlFor="cli" className="text-accent">
           {prompt}
         </label>
