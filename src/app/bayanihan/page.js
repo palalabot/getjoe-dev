@@ -419,6 +419,13 @@ export default function BayanihanPage() {
           reads the patch at the gate before it goes in.
         </p>
         <p>
+          The one thing left to work out is sharing the tokens. I think token
+          maxxing wastes resources. When agents pass work to each other across
+          machines, each workmate&apos;s agent spends some of its own tokens on
+          the shared task, so the cost is carried together instead of piling up
+          on one person. That is bayanihan: many hands, one house.
+        </p>
+        <p>
           <strong className="font-semibold">
             Humans are still needed at the gate.
           </strong>{" "}
