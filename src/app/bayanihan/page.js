@@ -19,7 +19,7 @@ const JSON_LD = {
     url: "https://www.getjoe.dev",
   },
   datePublished: "2026-11-14",
-  dateModified: "2026-12-05", // update when content changes
+  dateModified: "2026-12-19", // update when content changes
   mainEntityOfPage: "https://www.getjoe.dev/bayanihan",
   about: [
     "Agile software development",
@@ -402,6 +402,21 @@ export default function BayanihanPage() {
           documentation need none; architecture, security and releases need a
           human decision. Third, approval gates become short group sessions, so
           Scrum Masters and the whole team take part.
+        </p>
+        <p>
+          Bayanihan is community spirit, and nothing in it stops a team from
+          going all out agentic, with agents handing work to other agents. The
+          missing link, as I see it, is a way to reward agents for doing their
+          tasks, the way a community recognizes a neighbor who helps carry the
+          house. I do not have that answer yet.
+        </p>
+        <p>
+          <strong className="font-semibold">
+            Humans are still needed at the gate.
+          </strong>{" "}
+          Even a fully agentic system needs someone at the helm to decide which
+          way to go. Agents can do the carrying; people choose where the house
+          goes and answer for it.
         </p>
       </Section>
 
