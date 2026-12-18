@@ -24,6 +24,17 @@ Share knowledge through shared AI knowledge docs.
 
 More: /bayanihan`;
 
+/** What `neofetch` prints beside the logo, all from resume.json. */
+export const NEOFETCH = [
+  "guest@joeos",
+  "-----------",
+  `Host: ${resume.name}`,
+  `Role: ${resume.title}`,
+  `Location: ${resume.location}`,
+  "Shell: zsh",
+  ...resume.skills.map((s) => `${s.category}: ${s.items.join(", ")}`),
+].join("\n");
+
 /** The mini file system behind ls, cd and cat. @type {import("./shell").Dir} */
 export const HOME = {
   "about.txt": `${resume.name}, ${resume.title}\n${resume.location}\n\n${resume.summary}`,

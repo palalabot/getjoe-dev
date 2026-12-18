@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function TerminalPage() {
   return (
-    <div className="hide-terminal mx-auto w-full max-w-3xl px-6 py-12">
+    <div className="unintentional hide-terminal mx-auto w-full max-w-3xl px-6 py-12">
       <h1 className="mb-6 text-2xl font-bold text-foreground">
         Terminal login
       </h1>
