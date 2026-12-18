@@ -1,7 +1,7 @@
 import { PROJECTS } from "../_data/projects";
 import resume from "../_data/resume.json";
 
-const FOCUS = `# focus-skill
+const FOCUS = `# focus
 
 ticket is boss. one ticket. no wander.
 
@@ -37,7 +37,7 @@ export const HOME = {
     ]),
   ),
   skills: {
-    "focus-skill": { "SKILL.md": FOCUS },
+    focus: { "SKILL.md": FOCUS },
     faster: { "SKILL.md": FASTER },
     fun: { "SKILL.md": "# fun\n\ntouch grass." },
   },

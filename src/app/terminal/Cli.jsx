@@ -49,9 +49,30 @@ const COMMANDS = {
   "bs-cli principles": PRINCIPLES,
   "bs-cli tldr": TLDR,
   github: "https://github.com/palalabot",
+  $SHELL: "ZSH\nhttps://www.zsh.org",
+  "echo $SHELL": "ZSH\nhttps://www.zsh.org",
   whoami:
     "guest, on the site of Joe Palala, senior full-stack engineer. See /resume",
 };
+
+/** Makes the https URLs in command output clickable. @param {string} text */
+const linkify = (text) =>
+  text.split(/(https:\/\/\S+)/).map((part, i) =>
+    i % 2 ? (
+      <a
+        // biome-ignore lint/suspicious/noArrayIndexKey: fixed text
+        key={i}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-accent underline underline-offset-2"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
 
 const CONFETTI = ["🎉", "✦", "●", "▲", "■", "🎊"];
 
@@ -192,7 +213,7 @@ export default function Cli({ onExit }) {
           // biome-ignore lint/suspicious/noArrayIndexKey: append-only log
           <div key={i} className="mb-2">
             {cmd && <p className="text-accent">{cmd}</p>}
-            {out && <p className="text-muted">{out}</p>}
+            {out && <p className="text-muted">{linkify(out)}</p>}
           </div>
         ))}
       </div>

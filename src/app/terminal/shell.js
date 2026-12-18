@@ -45,19 +45,16 @@ export function run(root, cwd, line) {
     cwd,
     path ?? (name === "cd" ? "~" : "."),
   );
-  if (node === undefined) return say(`${name}: ${path}: no such file`);
-  if (name === "cat")
-    return say(
-      typeof node === "string" ? node : `cat: ${path}: is a directory`,
-    );
-  if (name === "cd")
-    return typeof node === "string"
-      ? say(`cd: ${path}: not a directory`)
-      : { out: "", cwd: parts };
-  if (typeof node === "string") return say(path ?? "");
-  return say(
-    Object.entries(node)
-      .map(([n, child]) => (typeof child === "string" ? n : `${n}/`))
-      .join("  "),
-  );
+  // cat prints a file, and nothing at all when there is no such file.
+  if (name === "cat") return say(typeof node === "string" ? node : "");
+  if (node === undefined) return say(`${name}: ${path}: no such directory`);
+  if (typeof node === "string")
+    return say(name === "ls" ? (path ?? "") : `cd: ${path}: not a directory`);
+  const list = Object.entries(node)
+    .map(([n, child]) => (typeof child === "string" ? n : `${n}/`))
+    .join("  ");
+  // cd also shows where you landed and what is in it.
+  return name === "ls"
+    ? say(list)
+    : { out: `${["~", ...parts].join("/")}\n${list}`, cwd: parts };
 }
