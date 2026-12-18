@@ -24,7 +24,7 @@ Challenge ideas, never people critique requirements, designs and code
 Improve continuously          do not wait for the retrospective
 Everyone teaches              no single point of failure
 Safety is everyone's job      not only the Scrum Master's
-Make knowledge portable       write it down`;
+Make knowledge portable       shared knowledge is the key`;
 
 const TLDR = `standups become status reports  -> collaboration sessions
 product, design and code drift  -> write requirements, design and tasks together
