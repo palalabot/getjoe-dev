@@ -452,3 +452,24 @@ body:has(.hide-terminal) .terminal-backdrop:not(.terminal-backdrop--inline) {
     display: none;
   }
 }
+
+/* ---------- Launch bar ---------- */
+
+.launch-bar__track {
+  position: relative;
+}
+
+/* Filled blocks revealed over the empty ones; duration matches LAUNCH_MS. */
+.launch-bar__track::after {
+  content: "██████████";
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  animation: launch-fill 1.2s steps(10) forwards;
+}
+
+@keyframes launch-fill {
+  to {
+    clip-path: inset(0);
+  }
+}
