@@ -1,6 +1,33 @@
 /** @type {import("./types").BlogPost[]} Newest first. */
 export const POSTS = [
   {
+    slug: "atomic-habits-tldr",
+    title: "Atomic Habits: a TLDR and why you should read it",
+    description:
+      "I like Atomic Habits by James Clear. A short summary of its main ideas, and why I recommend reading it.",
+    date: "2026-12-24",
+    tags: ["Books", "Habits"],
+    body: [
+      "I like Atomic Habits by James Clear. It is about how small actions, repeated, add up to big changes. I recommend reading it.",
+      { heading: "TLDR" },
+      {
+        callout:
+          "Make small improvements, build a system instead of only setting goals, and shape your surroundings so the good habit is the easy one.",
+      },
+      { heading: "Small gains compound" },
+      "Getting 1% better every day makes you about 37 times better after a year. The number is an illustration, but the point holds: results arrive late, so keep going when you cannot see them yet.",
+      { heading: "Systems over goals" },
+      "A goal is the result you want. A system is what you do every day. Clear argues that you do not rise to the level of your goals, you fall to the level of your systems.",
+      { heading: "Start with identity" },
+      'Instead of "I want to read a book", think "I am a reader". Each time you do the habit, you cast a vote for that kind of person.',
+      { heading: "The four laws of behavior change" },
+      "Make it obvious: put the cue where you will see it. Make it attractive: pair it with something you enjoy. Make it easy: reduce the steps, and start with a version that takes two minutes. Make it satisfying: give yourself a small reward or track your streak.",
+      "To break a bad habit, do the opposite: make it invisible, unattractive, difficult and unsatisfying.",
+      { heading: "Read it" },
+      "This summary is only the outline. The book has the examples that make the ideas stick, so read it, then pick one small habit and start today.",
+    ],
+  },
+  {
     slug: "making-the-site-more-lively",
     title: "Making my site more lively",
     description:
