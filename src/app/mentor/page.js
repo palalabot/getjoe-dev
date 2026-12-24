@@ -23,8 +23,8 @@ export default function MentorPage() {
       <p className="mt-4 text-muted">
         I am active in the developer community. I used to manage Facebook groups
         for web development, such as LaravelPH. My tech track has changed since
-        then, and I have moved on from Laravel to other frameworks and
-        languages.
+        then to include other frameworks and languages, but Laravel is still my
+        favorite framework given a choice.
       </p>
       <p className="mt-4">
         If you are interested in mentorship,{" "}
