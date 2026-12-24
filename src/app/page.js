@@ -124,6 +124,12 @@ export default function Home() {
           >
             Email me
           </a>
+          <a
+            href="/mentor"
+            className="text-sm text-muted hover:text-accent hover:underline"
+          >
+            Mentor
+          </a>
           {resume.links.map((l) => (
             <a
               key={l.label}

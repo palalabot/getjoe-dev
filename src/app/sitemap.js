@@ -9,6 +9,7 @@ export default function sitemap() {
     "/llms.txt",
     "/experience",
     "/contact",
+    "/mentor",
     "/bayanihan",
     "/ai-assisted-sdlc",
     "/bayanihan-collab-skill",
