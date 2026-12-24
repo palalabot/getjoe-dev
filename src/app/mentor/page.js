@@ -33,6 +33,18 @@ export default function MentorPage() {
         </a>
         .
       </p>
+      <h2 className="mt-10 text-xl font-semibold">Seminars on agentic AI</h2>
+      <p className="mt-2 text-muted">
+        I can also train, or help train, on agentic AI for a seminar. For
+        details, email{" "}
+        <a
+          href="mailto:joe@palala.me"
+          className="text-accent underline underline-offset-2"
+        >
+          joe@palala.me
+        </a>
+        .
+      </p>
     </article>
   );
 }
